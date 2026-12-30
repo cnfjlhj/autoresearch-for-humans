@@ -1,289 +1,299 @@
 # AutoResearch for Humans
 
-**English** · [简体中文](README.zh-CN.md)
+**简体中文** · [English](README.en.md)
 
-Reading OpenAI’s [essay on preserving human understanding in the age of superintelligence](https://openai.com/index/preserving-human-understanding/) left me with a question.
+受 OpenAI [《在超级智能时代保有人类的理解能力》](https://openai.com/zh-Hans-CN/index/preserving-human-understanding/) 一文启发，我最近正在探索这样一个问题——
 
-**As we help AI agents get better at doing things for us, can they also help us get better at thinking and understanding?**
+**在帮助 AI Agent 更好地为我们办事的同时，我们能否也借助它提升自身的认知与理解能力？**
 
-![Why AutoResearch for Humans: from environment engineering to human understanding](assets/why-autoresearch.en.png)
+![AI 越来越强了。那我们呢？从环境工程到人的理解能力](assets/why-autoresearch.zh.png)
 
-When I first started tinkering with skills for automated research, nearly all my attention went to the first half of that question. I wanted to know how much research an AI agent could do on its own.
+最早开始折腾 AutoResearch 相关的 Skills 时，我几乎所有的心思都花在了前半个问题上，即如何让 AI Agent 自主地开展科学研究。
 
-Earlier this year, we often had to spell out in prompts and skills what years of practice had taught us. That helped models handle complex tasks more reliably. If you’ve used [Superpowers](https://github.com/obra/superpowers), you’ve seen how much software engineering experience can go into a collection of skills.
+今年早些时候，受限于彼时大模型的能力，我们往往需要将长期实践中积累的经验与方法显式地写入 Prompt 和 Skills，以弥补模型自身能力的不足，提高其执行复杂任务的可靠性。大家可能比较熟悉的 [Superpowers](https://github.com/obra/superpowers)，就是这样一套融入了大量软件工程实践经验的 Skills。
 
-As the models improved, something surprised me. Sometimes I would take away a skill that had served me well, one I had spent a great deal of time refining, and the agent would find a simpler, more elegant solution that had never occurred to me.
+然而，随着模型的迭代，我逐渐发现，有时候撤掉那些曾经行之有效、甚至经过反复打磨的 Skills，Agent 反倒能以一种我此前未曾设想过的、更为简洁优雅的方式解决问题。
 
-I began to wonder about the “best practices” I had accumulated.
+这让我开始重新审视自己所积累的这些所谓的「最佳实践」。
 
-**How many of them reflected something fundamental about the problem? How many were workarounds for the limitations of a particular generation of models?**
+**其中究竟有多少反映了问题本身的规律，又有多少只是受限于彼时模型能力的权宜之计？**
 
-And how much of what we know about a model’s capabilities is limited by the reach of our own imagination?
+更进一步，我们对模型自身能力的认识，又在多大程度上受限于我们自己的认知边界？
 
-To design a task or an evaluation for a particular capability, we first have to imagine that the model might possess it. Beyond that horizon there may be a great many *unknown unknowns*.
+当我们试图通过精心设计的任务和评测去认识一个模型时，我们首先需要能够想象它可能具备什么样的能力。而在我们的想象力之外，或许还存在着大量「未知的未知」（Unknown Unknowns）。
 
-At this rate, many of the skills we labor over today may soon be redundant.
+照这样的速度发展下去，我们今天费尽心思编写的许多 Skills，或许很快就会失去其存在的必要性。
 
-I wonder whether the skills themselves might help bring that about. As more people use, test, and improve them, some of the human experience they embody may find its way, through various forms of feedback, into future models.
+有意思的是，这些 Skills 本身或许也在促成这一过程。随着越来越多的人在实践中使用、检验和改进它们，其中所蕴含的人类经验，也有可能通过各种形式的反馈，逐渐内化为后续模型自身的能力。
 
-In any case, I expect models will eventually be able to do many things on their own that we need skills for today.
+无论如何，我相信今天需要借助 Skills 才能让 Agent 完成的许多事情，未来都会逐渐成为模型自身的能力。
 
-What, then, is worth investing in for the long term?
+那么，还有什么事情值得我们长期投入呢？
 
-I believe AI will go far beyond what any of us can imagine today.
+我相信，未来人工智能所能达到的高度，将远远超出我们今天所有人的想象。
 
-**Can our own ability to make sense of the world keep pace with the intelligence we are creating?**
+相比之下，**人类自身认识和理解世界的能力，能否跟得上我们所创造的智能的发展速度？**
 
-That strikes me as the more urgent question.
+这或许才是当务之急。
 
 ## Human in the Loop
 
-When an agent comes back with a rather ordinary research direction, we join the discussion and bring our own scientific intuitions to it. When an experiment confounds our expectations, we examine the results together and reconsider our assumptions.
+当 Agent 自主探索的研究方向流于平庸时，我们需要介入其中，提供新的科学直觉。当实验结果与预期相悖时，我们也会共同分析实验现象，重新审视原有的科学假设。
 
-Looking back, I realized that for all the importance I had placed on human participation, I had designed those exchanges with one goal in mind. How could I help the agent do better research?
+然而，回过头来审视这些设计，我发现，即便我已经如此重视人的参与，其出发点依然是如何让 Agent 更好地完成科研任务。
 
-**People can often help AI do better. Does working with AI help us get better, too?**
+**很多时候，人的参与可以让 AI 做得更好，但 AI 的参与是否也让人变得更好了？**
 
-In [*An Exhortation to Learning*](https://zh.wikisource.org/zh-hans/荀子/勸學篇), the Chinese philosopher Xunzi wrote,
+荀子在[《劝学》](https://zh.wikisource.org/zh-hans/荀子/勸學篇)中写道，
 
-> Those who travel by horse and carriage can cover a thousand li without being swift of foot. Those who take a boat can cross great rivers without being able to swim. Exemplary people are much like anyone else by nature. They are skilled at making use of what lies beyond themselves.
+> 假舆马者，非利足也，而致千里；假舟楫者，非能水也，而绝江河。君子生非异也，善假于物也。
 
-I used to dwell on the last part, *善假于物*, the art of making good use of what lies beyond us. Reading the passage again, I found myself lingering over four earlier characters, *非能水也* — “without being able to swim.”
+过去读这段话，我的注意力大多放在「善假于物」上。如今再读，反倒对其中的「非能水也」四个字颇有感触。
 
-Making good use of tools is itself a considerable skill. Yet there is something unusual about the tool we have at our disposal today.
+诚然，善假于物本身便是一种重要的能力。然而，今天我们所借助的「物」，已经有了很大的不同。
 
-**A boat can carry us across a river. It can hardly teach us to swim.**
+**舟楫可以载人渡江，却很难教人游泳。**
 
-AI can extend human intelligence and also play a part in its development.
+而人工智能既可以成为人类智能的延伸，也可以参与人类智能自身的发展。
 
-If the pace at which we create knowledge with AI far outstrips our capacity to understand it, might we gradually lose our ability to shape the course of our own civilization?
+倘若人类理解世界的能力，远远跟不上我们借助 AI 创造新知识的速度，那么长此以往，我们是否会逐渐失去参与人类文明发展进程的能力？
 
-For a long time, we’ve been doing what I think of as *environment engineering*. We build knowledge bases for agents, design memory systems, develop tools, improve their working environments, and even change our own habits to work better with them. We keep clearing obstacles out of their way so they can realize their potential.
+过去很长一段时间里，我们其实都在从事某种意义上的「环境工程」（Environment Engineering）。我们为 Agent 构建知识库、设计记忆机制、开发工具、改善工作环境，甚至不断调整自身与它们协作的方式，不断地为它们扫清障碍，以期充分释放模型的潜力。
 
-**We’ve taken such pains to create the conditions for AI to grow. Could we be just as deliberate about asking AI to create the conditions for us to grow?** Perhaps it’s time for some of that care to flow the other way.
+**我们如此煞费苦心地为人工智能的成长创造条件，是否也应该有意识地让人工智能为人的成长创造条件？** 接下去，或许也到了它们反哺我们的时候了。
 
 ## Human Understanding as a Goal
 
-Why do we do research in the first place?
+回到科研本身，我们为什么要做科研？
 
-For me, much of the time, it’s to satisfy my curiosity.
+至少对我个人而言，很多时候，是为了满足好奇心。
 
-Aristotle opens his [*Metaphysics*](https://classics.mit.edu/Aristotle/metaphysics.1.i.html) with a simple observation.
+亚里士多德在[《形而上学》](https://classics.mit.edu/Aristotle/metaphysics.1.i.html)开篇便写道，
 
 > All men by nature desire to know.
+>
+> 求知是人的天性。
 
-He goes on to trace the beginnings of philosophy to wonder. We puzzle over things close at hand, then turn our attention to the movements of the moon, the sun, and the stars, and eventually to the origins of the universe itself.
+他随后谈到，古往今来，人们都是由于惊异（wonder）而开始哲学思考的。最初，人们对身边一些令人困惑的现象感到惊异，继而逐渐将目光投向日月星辰的运行，乃至整个宇宙的起源。
 
-Suppose I give an AI agent a scientific question that fascinates me. By the time I wake up the next morning, it has surveyed the literature, devised a method, tested its hypothesis, and even written the paper.
+假如有一天，我把一个自己感兴趣的科学问题交给 AI Agent，第二天睡醒，它已经完成了文献调研、提出了新的方法、验证了自己的猜想，甚至连论文都已经写好了。
 
-It may be an outstanding piece of research. **But if I understand the problem no better than I did when I went to bed, how much has it meant to me, given what made me ask the question in the first place?**
+这或许是一项非常出色的科研成果。**但倘若我对这个问题的理解依然停留在昨晚入睡之前，那么从我最初的动机出发，这项研究于我而言，又有多大的意义呢？**
 
-We might spend months testing an idea we’re particularly fond of, only to disprove it ourselves. Along the way, we come to understand what makes the problem hard, revise our intuitions, and perhaps even discover phenomena we had no idea existed.
+反之，我们可能花费数月时间去验证一个自己颇为欣赏的 idea，最终却亲手否定了它。然而，在这一过程中，我们认识到了问题的实质与困难，修正了原有的科学直觉，甚至发现了一些此前完全没有意识到的科学现象。
 
-For my part, I might value the second experience more.
+就我个人而言，后者或许更有价值。
 
-![Two hypothetical research experiences: scientific outcomes and human understanding](assets/what-counts-as-progress.en.png)
+![科研成果与人的理解：两种可能的科研经历](assets/what-counts-as-progress.zh.png)
 
-Writing about the labor process in [*Capital*, Volume I](https://www.marxists.org/archive/marx/works/1867-c1/ch07.htm), Karl Marx observed,
+马克思在[《资本论》第一卷](https://www.marxists.org/archive/marx/works/1867-c1/ch07.htm)中谈及劳动过程时写道，
 
 > By thus acting on the external world and changing it, he at the same time changes his own nature.
+>
+> 人在改造外部世界的同时，也在改变着自身。（意译）
 
-I think the same holds for the practice of research.
+我想，科研作为一种实践活动，也是如此。
 
-**As we automate research, how can we make sure that doing it still helps us grow?**
+**当我们尝试将科研活动自动化时，如何使这一过程依然能够促进人的发展？**
 
-That is why I want to make human understanding an explicit goal of automated research.
+这也是我希望在 AutoResearch 中有意识地引入 Human Understanding 这一目标的原因。
 
-When I revisited the design of ResearchWorld, I wrote this into its [Research Purpose](ResearchWorld/core/purpose.md).
+因此，在重新审视 ResearchWorld 的设计时，我将这样一句话写进了它的[科研宗旨（Research Purpose）](ResearchWorld/core/purpose.md)中。
 
-> **We build ResearchWorld to deepen human understanding, nurture curiosity, and expand our ability to explore the unknown on our own terms.**
+> **深化人的理解，滋养人的好奇心，拓展人自主探索未知的能力。**
+>
+> We build ResearchWorld to deepen human understanding, nurture curiosity, and expand our ability to explore the unknown on our own terms.
 
 ## Learning and Research
 
-I keep my research projects in [`ResearchWorld/`](ResearchWorld/) and most of my day-to-day reading, study, and exploration in [`StudyArea/`](StudyArea/).
+在日常使用中，我习惯将自己的科研项目放在 [`ResearchWorld/`](ResearchWorld/) 下，而将平日里学习、阅读和探索的内容放在 [`StudyArea/`](StudyArea/) 下。
 
-The latter gives me more freedom to wander. AI, mathematics, biology, psychology, philosophy — I’ve dipped into all of them, wherever curiosity has taken me.
+相较于科研，后者要自由得多。人工智能、数学、生物学、心理学、哲学，凡是我感兴趣的领域，都或多或少有所涉猎。
 
-When I come across an idea, I like to understand it by tracing how it came about and how it changed over time.
+我个人有一个学习习惯，喜欢沿着一个思想产生和发展的历史脉络去理解它。
 
-One thing about the history of science has often puzzled me. Why did so many ideas that seem almost self-evident today take such long and winding paths to discover, sometimes over several generations?
+在学习科学史的过程中，我时常会产生一种困惑。为什么许多在今天看来近乎不言自明的科学思想，在历史上却历经了如此漫长而曲折的探索，甚至需要几代人共同的努力才得以确立？
 
-How we come to know the world depends profoundly on the society and the time we live in. Many of the concepts, habits of thought, and even scientific intuitions we take for granted are themselves the product of generations of collective human activity.
+人的认识具有鲜明的社会历史性。我们今天习以为常的许多概念、思维方式乃至科学直觉，本身就是人类长期社会实践的产物。
 
-A couple of days ago I was leafing through Jeff Dean’s annual reviews of AI research at Google.
+前两天，我偶然翻阅了 Jeff Dean 历年来撰写的 Google AI 年度研究总结。
 
-In 2017, the year the Transformer appeared, what came first under *Core Research* in the [Google Brain team’s annual review](https://research.google/blog/the-google-brain-team-looking-back-on-2017-part-1-of-2/)?
+2017 年，Transformer 诞生的那一年，Jeff Dean 在 [Google Brain 年度研究总结](https://research.google/blog/the-google-brain-team-looking-back-on-2017-part-1-of-2/)中，将什么放在了 Core Research 的第一项？
 
-AutoML.
+AutoML。
 
-In the first half of that review, *Attention Is All You Need*, a paper that would reshape the technology industry, appears as a hyperlink labeled [attention-based mechanisms](https://research.google/pubs/attention-is-all-you-need/), in a paragraph alongside capsule networks, mixtures of experts, hypernetworks, and several other lines of work. Search that page for “Transformer” and you won’t find the word.
+而那篇后来深刻改变了整个人类科技产业的《Attention Is All You Need》，在这篇年度总结的上篇中，仅仅以一段话里名为 [attention-based mechanisms](https://research.google/pubs/attention-is-all-you-need/) 的超链接出现，与胶囊网络（Capsule Networks）、混合专家模型（Mixture of Experts）、超网络（HyperNetworks）等诸多研究工作并列。甚至全文检索 Transformer，都找不到这个单词。
 
-One phrase in Dean’s introduction to *Core Research* caught my eye.
+有意思的是，在 Core Research 的开篇，Jeff Dean 还写道，
 
 > … pursuing research that advances our understanding and improves our ability to solve new problems in the field of machine learning.
+>
+> ……开展能够深化我们对机器学习的理解，并提升我们解决新问题能力的研究。
 
-Only then did I notice how closely the words I’d chosen for my own agent’s Research Purpose echoed his, nine years later.
+读到这里，我发现九年之后，我在为自己的 Agent 撰写 Research Purpose 时，竟也不约而同地使用了相似的措辞。
 
-Looking back at the now familiar history of AI from the end of 2026, I’m struck by **how much less clear history is as it unfolds than it seems in retrospect.**
+站在 2026 年的年末，再回过头来看我们今天所熟知的人工智能发展史，才发觉**历史在发生的时候，远没有我们在回顾它时那样清晰。**
 
-That’s why, when I study a scientific idea, I try to place myself in the moment just before it came into being.
+因此，每当学习一个新的科学思想时，我都想将自己置于它诞生前的历史情境中。
 
-With only the knowledge, tools, and observations available then, what would I have made of the same phenomena? What led researchers to question ideas that had seemed equally obvious to them? With so many possibilities still open, what made them choose one path over the others?
+如果只拥有当时的知识、工具与观测条件，面对同样的科学现象，我会作出怎样的判断？是什么使得当时的研究者开始怀疑那些同样被视为理所当然的认识？在众多尚未得到验证的可能性中，他们又凭什么选择了其中的一条道路？
 
-How did anyone first sense the presence of a scientific problem before they even had the concepts to put it into words?
+甚至，在某些科学概念尚未诞生之前，人们是如何意识到一个此前连准确表述都十分困难的科学问题的存在的？
 
-We find ourselves in much the same position when we do research of our own.
+而当我们自己从事科研的时候，其实也正在经历一个类似的过程。
 
-**Only this time, we’re standing in a chapter of the history of science that has yet to be written.**
+**只不过，这一次，我们恰好站在了那段尚未被写出来的科学史里。**
 
-There’s a certain irony in this. When I study the ideas of those who came before me, I go to great lengths to reconstruct their search while the answer was still unknown.
+想来倒也有趣。在学习前人的思想时，我总是希望尽可能地还原他们尚不知道答案时的探索过程。
 
-And when I’m fortunate enough to find myself in that very position, I go to great lengths to automate it.
+而当我自己有幸置身其中时，却又在费尽心思地将它自动化。
 
-For me, the line between learning and research has always been blurry. A puzzle in my research often sends me back to study a subject afresh. Something I learned out of sheer curiosity may, years later, give me an unexpected lead.
+在我看来，学习与科研之间并没有那么清晰的界限。科研中的困惑常常促使我重新学习某个领域的知识，而一次纯粹出于好奇的学习，也可能为日后的科研带来意想不到的启发。
 
-In a sense, **learning lets us trace how people have come to understand the world. Research lets us take part in that continuing effort and in changing the world itself.**
+从某种意义上说，**学习是在追溯人类如何认识世界，科研则是在参与这一认识过程的继续，以及改造世界的过程。**
 
-That’s why I decided to share these two workspaces together.
+这也是为什么我决定将这两个原本相对独立的工作空间放在一起分享给大家。
 
-![Learning and research workspaces and their knowledge network](assets/learning-research-workspace.en.png)
+![学习与科研的两个工作空间及知识网络](assets/learning-research-workspace.zh.png)
 
 ## What's Inside
 
-So, what’s in the repository?
+说了这么多，回到这个仓库本身。
 
-These are the two collections of agent skills I’ve written, gathered, and refined for my own research and learning, along with their reference materials, scripts, and tools.
+这里收录了我在过去一段时间里，为自己的科研与学习所编写、收集和持续迭代的两套 Agent Skills，以及与之配套的参考资料、脚本和工具。
 
-When I first set out to share them, I tried to put together a leaner, more general-purpose collection.
+在准备开源的过程中，我一度尝试将它们重新整理成一套更加精简、通用的 Skills。
 
-Once I’d finished, I came to a slightly embarrassing realization.
+但在整理完毕之后，我发现了一个有些尴尬的问题。
 
-**I probably wouldn’t use that version myself.**
+**我自己大概也不会使用这套经过重新设计的版本。**
 
-If I’m going to share how I work, the most honest thing I can do is give you what I actually use.
+既然要分享自己的实践，我想，最有诚意的做法，大概就是把自己真正在用的东西分享出来。
 
-I’ve kept both workspaces as close to their everyday form as I could, with adjustments for privacy, local infrastructure, and third-party licenses. Some parts have been honed through long use. Others are experiments, and a few may well be past their prime.
+因此，除了必要的隐私脱敏、环境适配以及第三方授权处理，我尽可能保留了这两个工作空间原本的面貌。其中既有经过长期实践反复打磨的设计，也有一些至今仍在探索、甚至可能已经过时的东西。
 
-I hope you’ll take them as a starting point and make a version of your own.
+希望大家能够以此为起点，做出自己的版本。
 
 ### Research · [`ResearchWorld/`](ResearchWorld/)
 
-If you’re curious about how my agent and I do research together, I suggest starting with the [Research Constitution](ResearchWorld/core/constitution.md).
+如果你对我平时如何与 Agent 合作开展科研感兴趣，我推荐先阅读 [Research Constitution（科研宪章）](ResearchWorld/core/constitution.md)。
 
-After many rounds of adding and cutting, I kept just four principles.
+在经历了多轮增删与迭代之后，我最终只保留了四条原则。
 
-- **Preserve Scientific Ambition**
-- **Be Loyal to the Goal, Not the Method**
-- **Respect Evidence and Intellectual Honesty**
-- **Prefer Necessary Simplicity**
+| Research Constitution | 科研宪章 |
+|---|---|
+| **Preserve Scientific Ambition** | 保持科研野心 |
+| **Be Loyal to the Goal, Not the Method** | 忠于目标，而非方法 |
+| **Respect Evidence and Intellectual Honesty** | 尊重证据与学术诚实 |
+| **Prefer Necessary Simplicity** | 若非必要，勿增实体 |
 
-Beyond that, I want researchers and agents to have as much freedom as possible to decide how to pursue a question.
+至于具体应该如何开展一项研究，我希望尽可能地为研究者和 Agent 保留探索的自由。
 
-This workspace contains [26 shared skills](ResearchWorld/core/skill-architecture.md).
+当前的科研工作空间包含 [26 个共享 Skills](ResearchWorld/core/skill-architecture.md)。
 
-#### Cognitive Layer
+#### Cognitive Layer · 认知层
 
-The four skills I care most about are here. Each deals with a different aspect of scientific inquiry.
+其中，我个人最为看重的是认知层的四个 Skills。它们分别面向科研活动中四类不同的认识对象。
 
-| Skill | Subject of inquiry | What it helps you do |
+| Skill | 认识对象 | 主要能力 |
 |---|---|---|
-| [research-survey](ResearchWorld/projects/_shared/skills/research-survey/SKILL.md) | Human knowledge to date | Survey the literature, trace the origins of ideas, and understand where researchers disagree. |
-| [problem-framing](ResearchWorld/projects/_shared/skills/problem-framing/SKILL.md) | Ideas still taking shape | Develop an intuition, reframe a problem, and propose mechanisms and lines of inquiry. |
-| [experiment-diagnosis](ResearchWorld/projects/_shared/skills/experiment-diagnosis/SKILL.md) | Evidence from the world | Identify unexpected results, diagnose anomalies, and compare explanations. |
-| [research-memory](ResearchWorld/projects/_shared/skills/research-memory/SKILL.md) | Our changing understanding | Connect findings, recover earlier decisions, and revise them in light of new evidence. |
+| [research-survey](ResearchWorld/projects/_shared/skills/research-survey/SKILL.md) | 人类已有的知识 | 文献调研、科学思想溯源、研究脉络与学术分歧 |
+| [problem-framing](ResearchWorld/projects/_shared/skills/problem-framing/SKILL.md) | 尚未成形的思想 | 科学直觉、问题重构、机制假设与研究方向探索 |
+| [experiment-diagnosis](ResearchWorld/projects/_shared/skills/experiment-diagnosis/SKILL.md) | 真实世界的反馈 | 实验现象发现、异常诊断、竞争性解释与机制分析 |
+| [research-memory](ResearchWorld/projects/_shared/skills/research-memory/SKILL.md) | 我们自身不断演化的认识 | 科研记忆、知识关联、历史判断的追溯与修正 |
 
-#### Execution Layer
+#### Execution Layer · 执行层
 
-There are seven other skills for everyday work and fifteen specialists to call on as needed.
+此外，还有 7 个常用的执行层 Skills，以及 15 个按需调用的专业 Skills。
 
-| Skill | What it helps you do |
+| Skill | 主要能力 |
 |---|---|
-| [experiment-plan](ResearchWorld/projects/_shared/skills/experiment-plan/SKILL.md) | Design experiments, tests of hypotheses, and controls. |
-| [research-engineer](ResearchWorld/projects/_shared/skills/research-engineer/SKILL.md) | Implement algorithms and build research software. |
-| [run-experiment](ResearchWorld/projects/_shared/skills/run-experiment/SKILL.md) | Deploy, launch, recover, and resume experiments. |
-| [monitor-experiment](ResearchWorld/projects/_shared/skills/monitor-experiment/SKILL.md) | Track progress, detect stalls, and collect results. |
-| [research-review](ResearchWorld/projects/_shared/skills/research-review/SKILL.md) | Independently assess ideas, scientific arguments, and manuscripts. |
-| [paper-write](ResearchWorld/projects/_shared/skills/paper-write/SKILL.md) | Develop, draft, revise, and polish a paper. |
-| [paper-compile](ResearchWorld/projects/_shared/skills/paper-compile/SKILL.md) | Compile LaTeX, fix errors, and check the PDF. |
+| [experiment-plan](ResearchWorld/projects/_shared/skills/experiment-plan/SKILL.md) | 实验设计、假设检验与对照实验规划 |
+| [research-engineer](ResearchWorld/projects/_shared/skills/research-engineer/SKILL.md) | 科研算法实现与工程开发 |
+| [run-experiment](ResearchWorld/projects/_shared/skills/run-experiment/SKILL.md) | 实验部署、运行、恢复与续接 |
+| [monitor-experiment](ResearchWorld/projects/_shared/skills/monitor-experiment/SKILL.md) | 实验监控、异常检测与结果收集 |
+| [research-review](ResearchWorld/projects/_shared/skills/research-review/SKILL.md) | 科研想法、科学论证与论文质量的独立评审 |
+| [paper-write](ResearchWorld/projects/_shared/skills/paper-write/SKILL.md) | 论文构思、写作、修改与润色 |
+| [paper-compile](ResearchWorld/projects/_shared/skills/paper-compile/SKILL.md) | LaTeX 编译、错误修复与 PDF 检查 |
 
-**Specialized Skills**
+**Specialized Skills · 专业能力**
 
-| Area | Skills |
+| 类别 | Skills |
 |---|---|
-| Research planning and autonomous exploration | [research-pipeline](ResearchWorld/projects/_shared/skills/research-pipeline/SKILL.md) |
-| Statistical analysis | [statistical-analysis](ResearchWorld/projects/_shared/skills/statistical-analysis/SKILL.md) |
-| Formula derivation | [formula-derivation](ResearchWorld/projects/_shared/skills/formula-derivation/SKILL.md) |
-| Mathematical proofs and verification | [proof-orchestrator](ResearchWorld/projects/_shared/skills/proof-orchestrator/SKILL.md) · [proof-writer](ResearchWorld/projects/_shared/skills/proof-writer/SKILL.md) · [proof-checker](ResearchWorld/projects/_shared/skills/proof-checker/SKILL.md) |
-| Research integrity and evidence audits | [integrity-audit](ResearchWorld/projects/_shared/skills/integrity-audit/SKILL.md) |
-| Scientific figures and visualization | [scientific-visualization](ResearchWorld/projects/_shared/skills/scientific-visualization/SKILL.md) |
-| Conference talks and posters | [academic-presentation](ResearchWorld/projects/_shared/skills/academic-presentation/SKILL.md) · [paper-poster-html](ResearchWorld/projects/_shared/skills/paper-poster-html/SKILL.md) |
-| Web rendering for research reports | [render-html](ResearchWorld/projects/_shared/skills/render-html/SKILL.md) |
-| Review responses and paper revisions | [rebuttal](ResearchWorld/projects/_shared/skills/rebuttal/SKILL.md) |
-| Grant proposals | [grant-proposal](ResearchWorld/projects/_shared/skills/grant-proposal/SKILL.md) |
-| Two-way Overleaf sync | [overleaf-sync](ResearchWorld/projects/_shared/skills/overleaf-sync/SKILL.md) |
-| Skill evaluation and improvement | [meta-optimize](ResearchWorld/projects/_shared/skills/meta-optimize/SKILL.md) |
+| 科研流程组织与自主探索 | [research-pipeline](ResearchWorld/projects/_shared/skills/research-pipeline/SKILL.md) |
+| 统计分析 | [statistical-analysis](ResearchWorld/projects/_shared/skills/statistical-analysis/SKILL.md) |
+| 数学公式推导 | [formula-derivation](ResearchWorld/projects/_shared/skills/formula-derivation/SKILL.md) |
+| 数学证明与验证 | [proof-orchestrator](ResearchWorld/projects/_shared/skills/proof-orchestrator/SKILL.md) · [proof-writer](ResearchWorld/projects/_shared/skills/proof-writer/SKILL.md) · [proof-checker](ResearchWorld/projects/_shared/skills/proof-checker/SKILL.md) |
+| 科研诚信与证据审计 | [integrity-audit](ResearchWorld/projects/_shared/skills/integrity-audit/SKILL.md) |
+| 科研绘图与可视化 | [scientific-visualization](ResearchWorld/projects/_shared/skills/scientific-visualization/SKILL.md) |
+| 学术报告与会议海报 | [academic-presentation](ResearchWorld/projects/_shared/skills/academic-presentation/SKILL.md) · [paper-poster-html](ResearchWorld/projects/_shared/skills/paper-poster-html/SKILL.md) |
+| 科研报告网页渲染 | [render-html](ResearchWorld/projects/_shared/skills/render-html/SKILL.md) |
+| 审稿回复与论文修订 | [rebuttal](ResearchWorld/projects/_shared/skills/rebuttal/SKILL.md) |
+| 科研基金申请 | [grant-proposal](ResearchWorld/projects/_shared/skills/grant-proposal/SKILL.md) |
+| Overleaf 双向同步 | [overleaf-sync](ResearchWorld/projects/_shared/skills/overleaf-sync/SKILL.md) |
+| Skills 自我审视与迭代 | [meta-optimize](ResearchWorld/projects/_shared/skills/meta-optimize/SKILL.md) |
 
-For all the emphasis here on human understanding, I’m quite happy to leave a great deal of the work to an agent. Automation is one of our goals. It frees up time and attention to pursue the scientific questions we care about and explore different ways of approaching them.
+尽管这个项目强调 Human Understanding，我依然十分乐意将大量具体工作交由 Agent 自主完成。自动化本身就是我们所追求的目标之一。它使我们有机会将有限的时间和精力，投入到自己真正感兴趣的科学问题与不同问题的角度上。
 
 ### Learning · [`StudyArea/`](StudyArea/)
 
-There’s a little more room to wander in StudyArea.
+相较于科研工作空间，StudyArea 的使用方式要自由得多。
 
-I don’t want everything I learn to have to serve a research agenda.
+我并不希望所有的学习活动都服务于某个具体的科研目标。
 
-**Often, learning is an end in itself.**
+**很多时候，学习本身就是目的。**
 
-This workspace contains [nine learning skills](StudyArea/.codex/skills/README.md) and an optional tool for reading papers closely.
+目前，这个工作空间包含 [9 个学习 Skills](StudyArea/.codex/skills/README.md)，以及一个可选的论文精读工具。
 
-| Skill | What it helps you do |
+| Skill | 主要能力 |
 |---|---|
-| [idea-history](StudyArea/.codex/skills/idea-history/SKILL.md) | Trace the origins, development, and turning points of an idea. |
-| [guided-learning](StudyArea/.codex/skills/guided-learning/SKILL.md) | Work through a question with guidance tailored to your needs and prior knowledge. |
-| [transfer-check](StudyArea/.codex/skills/transfer-check/SKILL.md) | Test the limits of your understanding with new contexts and counterexamples. |
-| [knowledge-absorber](StudyArea/.codex/skills/knowledge-absorber/SKILL.md) | Read papers, books, and technical material closely. |
-| [learning-material-orchestrator](StudyArea/.codex/skills/learning-material-orchestrator/SKILL.md) | Organize, compare, and synthesize multiple sources. |
-| [subtitle-refine](StudyArea/.codex/skills/subtitle-refine/SKILL.md) | Correct transcripts and subtitles for courses and lectures. |
-| [media-note-pdf](StudyArea/.codex/skills/media-note-pdf/SKILL.md) | Turn video lectures into notes linked to the original footage. |
-| [tensor-formula-viz](StudyArea/.codex/skills/tensor-formula-viz/SKILL.md) | Visualize matrix and tensor operations. |
-| [pandoc](StudyArea/.codex/skills/pandoc/SKILL.md) | Convert and export learning materials. |
-| [paper2html](StudyArea/tools/skill-snapshots/paper2html/SKILL.md) (optional) | Create an interactive reading page for a paper. |
+| [idea-history](StudyArea/.codex/skills/idea-history/SKILL.md) | 追溯思想的产生背景、历史演进与关键转折 |
+| [guided-learning](StudyArea/.codex/skills/guided-learning/SKILL.md) | 根据学习者已有的认识与实际需求开展引导式学习 |
+| [transfer-check](StudyArea/.codex/skills/transfer-check/SKILL.md) | 通过情境迁移与反例检验理解的适用边界 |
+| [knowledge-absorber](StudyArea/.codex/skills/knowledge-absorber/SKILL.md) | 论文、书籍与专业材料的深度阅读 |
+| [learning-material-orchestrator](StudyArea/.codex/skills/learning-material-orchestrator/SKILL.md) | 多来源学习材料的组织、比较与综合 |
+| [subtitle-refine](StudyArea/.codex/skills/subtitle-refine/SKILL.md) | 课程与讲座字幕的校订 |
+| [media-note-pdf](StudyArea/.codex/skills/media-note-pdf/SKILL.md) | 从视频课程生成可追溯原始片段的学习讲义 |
+| [tensor-formula-viz](StudyArea/.codex/skills/tensor-formula-viz/SKILL.md) | 矩阵与张量运算的可视化 |
+| [pandoc](StudyArea/.codex/skills/pandoc/SKILL.md) | 学习材料的格式转换与导出 |
+| [paper2html](StudyArea/tools/skill-snapshots/paper2html/SKILL.md)（可选） | 将学术论文转化为适合在浏览器中精读的交互式页面 |
 
-### Knowledge Network
+### Knowledge Network · 知识网络
 
-StudyArea also includes [tools for building, searching, and maintaining connections between ideas](StudyArea/knowledge-map/README.md).
+除了上述 Skills，StudyArea 中还包含一套用于[建立、检索和维护知识关联的工具](StudyArea/knowledge-map/README.md)。
 
-One of my favorite moments in learning is coming across an idea in a field that’s entirely new to me and recognizing a close cousin of something I once encountered somewhere else.
+我非常享受学习过程中偶尔出现的一种体验。初次接触一个全新的领域，却意外地发现，其中的某个思想与自己曾经在另一个截然不同的领域中接触过的思想有着惊人的相似性。
 
-Sometimes two fields are asking remarkably similar questions in entirely different languages.
+有时候，两个领域甚至在使用完全不同的语言，探索着极为相似的问题。
 
-Over time, I hope to build a network of my own that preserves these connections across disciplines and eras, so I can rediscover them as I learn and do research.
+随着知识的积累，我希望能够逐渐建立起一张属于自己的知识网络，让这些跨越学科、时代与研究领域的联系得以保留，并在未来的学习与科研实践中被重新发现。
 
-In ResearchWorld, [research-memory](ResearchWorld/projects/_shared/skills/research-memory/SKILL.md) can consult that same network for ideas, mechanisms, and methods that might bear on the question at hand.
+ResearchWorld 中的 [research-memory](ResearchWorld/projects/_shared/skills/research-memory/SKILL.md) 同样可以访问这一知识网络，从过往积累的知识中寻找可能有助于当前研究的思想、机制与方法。
 
-One of the great pleasures of research for me is seeing something I once learned out of sheer curiosity find its way, quite unexpectedly, into a new discovery.
+当自己曾经纯粹出于好奇而学习的一段知识，能够以一种意想不到的方式，参与到一项新的科学发现之中，我觉得这是我科研的一大乐趣。
 
 ## Getting Started
 
-If your agent supports Agent Skills, clone this repository.
+如果你已经在使用支持 Agent Skills 的 AI Agent，可以直接将这个仓库克隆到本地。
 
 ```bash
 git clone https://github.com/cnfjlhj/autoresearch-for-humans.git
 cd autoresearch-for-humans
 ```
 
-Open the repository in your agent and try the following prompt.
+可以直接将下面这段话交给你的 Agent。
 
-> Read AGENTS.md, README.md, and CATALOG.md to get a feel for the ideas behind this repository, how it’s organized, and what it can do.
+> 请先阅读这个仓库中的 AGENTS.md、README.md 和 CATALOG.md，了解它的设计理念、目录结构与可用能力。
 >
-> Let’s talk about how these skills might fit into what I’m learning, my research, and the way I already work.
+> 结合我目前的学习、科研需求以及已有的工作环境，和我讨论一下这套 Skills 可以如何使用。
 >
-> What can I use right away? What needs setting up? What overlaps with tools I already have? Where would it make sense to adapt things to my needs?
+> 哪些能力可以直接使用？哪些需要额外配置？哪些与我已有的工具重复？又有哪些地方值得根据我的实际需求进行调整？
 >
-> I’d like to build a version of my own over time, keeping the habits that work for me. Let’s talk first. Hold off on making changes.
+> 我希望在保留已有工作习惯的基础上，逐渐发展出一套适合自己的版本。先与我讨论，不必急于修改。
 
-If you already have projects, notes, or a knowledge base, keep them where they are. Work with your agent to connect them to these workspaces in a way that suits you.
+如果你已经有自己的科研项目、知识库或工作目录，完全可以保留原有的组织方式，让 Agent 根据实际情况建立它们与这两个工作空间之间的联系。
 
-For a new project, you can create a directory under `ResearchWorld/projects/` and use its own `AGENTS.md` to describe the research goals, experimental protocols, computing resources, and permissions.
+对于新开展的科研项目，可以直接在 `ResearchWorld/projects/` 下建立独立目录，并在项目自己的 `AGENTS.md` 中记录研究目标、实验协议、计算资源与权限等项目特有的信息。
 
 ```text
 autoresearch-for-humans/
@@ -303,129 +313,131 @@ autoresearch-for-humans/
     └── notes/
 ```
 
-Create `your-project/` and `notes/` as you need them.
+其中，`your-project/` 和 `notes/` 是可以根据个人需要自行建立的目录。
 
-Most of the cognitive skills require no extra dependencies to get started. Set up remote servers, experiment runners, LaTeX, or video tools when you have a use for them.
+大部分认知类 Skills 无须额外安装依赖即可开始使用。涉及远程服务器、实验运行、论文编译、视频处理等能力时，再根据需要配置相应的环境与依赖。
 
-- [Setup and configuration](docs/SETUP.md)
-- [Tools and resources](ResearchWorld/core/capabilities.md)
-- [Full skill catalog](CATALOG.md)
+更多信息可以参考以下文档。
+
+- [Getting Started · 使用与环境配置](docs/SETUP.md)
+- [Capabilities · 能力与资源地图](ResearchWorld/core/capabilities.md)
+- [Catalog · 完整 Skills 目录](CATALOG.md)
 
 ## Make It Your Own
 
-In a way, these skills are a record of what I understood about research, learning, and working with AI at a particular moment. As that understanding changes, I expect the skills to change with it.
+在某种程度上，这些 Skills 也记录了我在某个特定时期，对科研、学习以及人机协作的理解。既然这些认识本身就在不断发展，那么承载它们的 Skills 自然也应该随之演化。
 
-Working with an agent over time has given me a new appreciation for an old Chinese expression, *教学相长* — teaching and learning help each other grow.
+在与 Agent 长期合作的过程中，我还逐渐体会到了另一种意义上的「教学相长」。
 
-A passage in the [*Record of Learning*, from the *Book of Rites*](https://zh.wikisource.org/zh-hans/禮記/學記), puts it this way.
+[《礼记·学记》](https://zh.wikisource.org/zh-hans/禮記/學記)中有这样一段话。
 
-> Only through learning do we discover where we fall short. Only through teaching do we discover where we get stuck. Knowing where we fall short, we can reflect on ourselves. Knowing where we get stuck, we can work to improve. That is why teaching and learning help each other grow.
+> 是故学然后知不足，教然后知困。知不足然后能自反也，知困然后能自强也。故曰“教学相长”也。
 
-It’s easy to tell an agent how I like something done. But when I try to put the reasons for that judgment into a skill, I have to examine it all over again.
+向 Agent 表达自己对某项工作的偏好并不困难。然而，当我试图将这些判断背后的理由明确地写进一个 Skill 时，却不得不重新审视自己的认识。
 
-Why did I make that call? Under what conditions does it hold? Could some of the practices I’ve insisted on for years be out of date?
+我为什么会作出这样的判断？它在什么条件下成立？有没有可能，我自己一直以来所坚持的某些做法过时了？
 
-Sometimes I set out to teach my agent something and find, halfway through writing it down, that I haven’t quite figured it out myself.
+有时候，原本只是想教会 Agent 一件事情，写着写着，才发现自己也没有想得那么明白。
 
 ### Evolving Your Skills
 
-Every so often, I recommend sitting down with your agent to take a fresh look at these skills.
+如果你愿意，我非常推荐你定期和自己的 Agent 一起审视这套 Skills。
 
-Which choices have actually helped? Which have become redundant as models have improved? Have any of the habits that once served us well begun to limit what we explore? What have we learned lately that we’d like to keep?
+哪些设计在实际使用中确实发挥了作用？哪些已经随着模型能力的提升而显得多余？哪些曾经行之有效的经验，如今反而限制了新的探索？在最近的实践中，我们又积累了哪些值得保留下来的认识？
 
-You can change any of the following.
+你可以根据自己的需要，修改以下任何一个部分。
 
-| What you want to develop | Where to look |
+| 希望调整或积累的内容 | 对应位置 |
 |---|---|
-| Long-term research goals | [Research Purpose](ResearchWorld/core/purpose.md) |
-| Principles for conducting research | [Research Constitution](ResearchWorld/core/constitution.md) |
-| Your scientific taste and the reasoning behind it | [Research Taste](ResearchWorld/core/taste/index.md) |
-| Tools, resources, and computing environment | [Capabilities](ResearchWorld/core/capabilities.md) |
-| Specific research and learning practices | Individual [SKILL.md](CATALOG.md) |
-| Project experience and research memory | [Research Memory](ResearchWorld/projects/_shared/skills/research-memory/SKILL.md) |
-| Your knowledge and connections across fields | [Knowledge Network](StudyArea/knowledge-map/README.md) |
-| Skill audits and improvements based on actual usage | [Meta Optimize](ResearchWorld/projects/_shared/skills/meta-optimize/SKILL.md) |
+| 科研的长期目标 | [Research Purpose](ResearchWorld/core/purpose.md) |
+| 科研活动遵循的基本原则 | [Research Constitution](ResearchWorld/core/constitution.md) |
+| 个人科研审美与判断依据 | [Research Taste](ResearchWorld/core/taste/index.md) |
+| 工具、资源与计算环境 | [Capabilities](ResearchWorld/core/capabilities.md) |
+| 具体的科研与学习方法 | 各个 [SKILL.md](CATALOG.md) |
+| 项目经验与科研记忆 | [Research Memory](ResearchWorld/projects/_shared/skills/research-memory/SKILL.md) |
+| 个人知识体系与跨领域联系 | [Knowledge Network](StudyArea/knowledge-map/README.md) |
+| 基于实际使用记录的 Skills 审计与优化 | [Meta Optimize](ResearchWorld/projects/_shared/skills/meta-optimize/SKILL.md) |
 
-Many of the decisions you see in this repository came out of conversations like these, followed by a bit of reflection and another round of changes.
+事实上，这个仓库中的许多设计就是在这样一次次的讨论、反思与修改中逐渐形成的。
 
-Once you and your agent have worked together for a while, you might try asking it this.
+如果你已经和自己的 Agent 合作了一段时间，不妨尝试与它展开这样一次讨论。
 
-> Take a fresh look at the skills we use in light of our recent work together.
+> 请结合我们最近一段时间的实际协作经历，重新审视目前使用的这套 Skills。
 >
-> What problem was each design choice meant to solve? Is it still a problem? Which choices have improved our work, which have we rarely used, and which constraints might the model have outgrown?
+> 我希望你关注各项设计最初试图解决的问题，以及这些问题今天是否依然存在。哪些设计确实改善了我们的工作？哪些设计几乎没有被使用？哪些约束可能已经随着模型能力的提升而过时？
 >
-> Look at how we work together, too. Where have I corrected your judgment? Where have you changed my mind? Have we learned anything worth keeping, or found a capability worth developing further?
+> 同时，也请审视我们之间的协作方式。我在哪些方面纠正了你的判断？你又在哪些方面改变了我的认识？有没有一些值得长期保留的经验，或者值得进一步发展的能力？
 >
-> Only consult records I’ve authorized you to use. Ground your analysis in what actually happened. Distinguish observations from interpretations and suggestions. Let’s discuss what you find before deciding what to change.
+> 请在我授权的范围内查阅相关记录，尽可能依据实际使用情况和具体证据进行分析，区分观察、推测与建议。先和我讨论，再决定如何修改。
 
-Sometimes a few sentences will do. Sometimes a capability needs rethinking from the ground up. Sometimes you’ll throw out a skill you once spent a great deal of time writing.
+有些改进可能只需要修改几句话，有些则需要重新设计一项能力，甚至彻底删除一个曾经花费了大量心思编写的 Skill。
 
-That all seems quite natural to me.
+我想，这些都是非常自然的事情。
 
 ### Keeping Up with Updates
 
-I’ll keep updating this repository as my own learning and research evolve.
+这个仓库也会随着我自己的学习与科研实践持续更新。
 
-I wouldn’t try to keep your version perfectly in sync with mine. Over time, our experiences, judgments, working environments, and the problems we want to solve may diverge considerably.
+我并不建议你始终与上游版本保持完全一致。随着使用时间的增长，我们所积累的经验、形成的判断、所处的工作环境以及希望解决的问题，都可能出现越来越大的差异。
 
-If you use Git, you can create your own branch before making your first change.
+如果你习惯使用 Git，可以在第一次修改之前，创建一个属于自己的分支。
 
 ```bash
 git switch -c my-research
 ```
 
-When there are updates upstream, inspect the parts you’re interested in.
+当上游版本有所更新时，可以选择性地查看自己感兴趣的部分。
 
 ```bash
-# Fetch upstream updates
+# 获取上游更新
 git fetch origin
 
-# See what changed upstream in problem-framing
+# 查看上游对 problem-framing 的修改
 git diff HEAD...origin/main -- ResearchWorld/projects/_shared/skills/problem-framing/
 ```
 
-You can always ask your agent to compare the two versions and bring over just the changes that make sense for your work.
+你可以随时让 Agent 比较两个版本的差异，结合自己的实际需求，选择性地吸收其中有价值的改进。
 
-I’d love to learn something from your version one day, too.
+当然，我也非常期待有一天，能够反过来从你的版本中学到一些新的东西。
 
-Keep personal notes, unpublished research, experimental data, server settings, and private conversations on your own machine or in private storage. A Git branch by itself offers no privacy.
+个人笔记、未公开的科研材料、实验数据、服务器配置及私人会话记录，请妥善保存在本地或自己的私有空间中。Git 分支本身并不提供隐私隔离。
 
-See [Develop Your Own Version](PERSONALIZE.md) for more on customization and selective updates.
+更多信息请参阅 [Develop Your Own Version · 个性化与选择性更新](PERSONALIZE.md)。
 
 ### Human–AI Co-Evolution
 
-Looking back, I’ve spent a lot of time trying to improve the agent I work with. All the while, it’s been changing my thinking, my study habits, and the way I do research in ways I never anticipated.
+回过头来看，在过去这段时间里，我一直在尝试改进与我合作的 Agent，而它也在以各种我未曾预料的方式改变着我的认识、学习习惯和科研方法。
 
-As we come to know each other’s strengths and limitations better, we find new ways of working together.
+在这一过程中，我们对彼此能力与局限的认识也在不断加深，继而发展出新的协作方式。
 
-What intrigues me most is that we can enlist AI itself to speed up that process.
+更有意思的是，我们甚至可以借助 AI 本身，进一步加速这一过程。
 
-**That’s what I hope human–AI co-evolution might look like.**
+**这大概就是我所期待的 Human–AI Co-Evolution（人机共同演化）。**
 
-![Human–AI co-evolution and the evolution of a personal workspace](assets/human-ai-coevolution.en.png)
+![人与 Agent 的共同成长及个人工作空间的演化](assets/human-ai-coevolution.zh.png)
 
 ## Acknowledgements & License
 
-This repository grew out of the workspaces I use for research and learning. I’ve removed or adapted some material to protect privacy, accommodate different computing environments, and respect third-party licenses.
+这个仓库源自我个人长期使用的科研与学习工作空间。受限于个人隐私、计算环境及第三方授权等因素，其中部分内容经过了脱敏、适配或移除。
 
-My personal knowledge base, research memories, experimental data, and unpublished projects aren’t included. Those are things you and your agent will build up through your own work.
+私人的知识库、科研记忆、实验数据以及尚未公开的研究项目均未包含在这个仓库中。这些内容需要由你和自己的 Agent 在今后的实践中逐渐积累。
 
-I’ve learned a great deal from open-source projects, published research, and other researchers’ accounts of how they work.
+在构建这套 Skills 的过程中，我从许多优秀的开源项目、研究工作以及其他研究者分享的实践经验中获益良多。
 
-Thank you to everyone who shares their knowledge, experience, and tools.
+感谢所有愿意公开分享自己知识、经验与工具的人。
 
-Original contributions are licensed under the [MIT License](LICENSE). This project builds on the work of the open-source community. Third-party components retain their respective licenses. See [Third-party licenses](LICENSES/README.md) for acknowledgements, sources, and licensing details.
+本项目的原创内容采用 [MIT License](LICENSE) 授权。部分组件基于优秀的开源项目进行开发与改编，遵循其各自的许可证。具体来源、致谢与许可信息请参阅 [第三方来源与许可](LICENSES/README.md)。
 
 ## An Open Invitation
 
-I’d love for us to get together six months from now and compare what we’ve made.
+我其实很期待，半年以后，大家把各自的版本拿出来交流一下。
 
-If a physicist running experiments, a friend studying history, and an AI researcher like me all started with the same skills, what would our versions look like by then?
+同样从这套 Skills 出发，一位做物理实验的同学、一位研究历史的朋友，和一个像我一样做 AI 研究的人，最后会把它们改成什么样子？
 
-If you’re willing to share, I’d especially like to hear the stories behind the changes.
+如果你愿意分享，我尤其想听听这些改动背后发生过的事情。
 
-I keep coming back to Xunzi’s words about what sets an exemplary person apart — *善假于物*, the art of making good use of what lies beyond ourselves.
+写到这里，我又想起了荀子的那句「君子生非异也，善假于物也」。
 
-Throughout our history, we’ve made tools to extend the reach of our abilities. In making and using those tools, we’ve also shaped ourselves.
+在人类漫长的历史中，我们不断地创造工具，借助它们拓展自身能力的边界。而这些工具的创造与使用，也在不断地塑造着人类自身。
 
-Today, as the tools we create begin to possess intelligence of their own, **perhaps the question of how to draw on that intelligence to develop our own is what gives Xunzi’s words new meaning in our time.**
+今天，当我们所创造的工具本身也逐渐拥有了智能，**如何借助这种智能进一步发展人的智能，或许正是这个时代赋予「善假于物」的新含义。**
