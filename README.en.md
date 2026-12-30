@@ -414,6 +414,8 @@ I’ve learned a great deal from open-source projects, published research, and o
 
 Thank you to everyone who shares their knowledge, experience, and tools.
 
+Community: [LINUX DO](https://linux.do/).
+
 Original contributions are licensed under the [MIT License](LICENSE). This project builds on the work of the open-source community. Third-party components retain their respective licenses. See [Third-party licenses](LICENSES/README.md) for acknowledgements, sources, and licensing details.
 
 ## An Open Invitation
