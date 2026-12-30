@@ -6,6 +6,8 @@
 
 **在帮助 AI Agent 更好地为我们办事的同时，我们能否也借助它提升自身的认知与理解能力？**
 
+![AI 越来越强了。那我们呢？从环境工程到人的理解能力](assets/why-autoresearch.zh.png)
+
 最早开始折腾 AutoResearch 相关的 Skills 时，我几乎所有的心思都花在了前半个问题上，即如何让 AI Agent 自主地开展科学研究。
 
 今年早些时候，受限于彼时大模型的能力，我们往往需要将长期实践中积累的经验与方法显式地写入 Prompt 和 Skills，以弥补模型自身能力的不足，提高其执行复杂任务的可靠性。大家可能比较熟悉的 [Superpowers](https://github.com/obra/superpowers)，就是这样一套融入了大量软件工程实践经验的 Skills。
@@ -82,6 +84,8 @@
 
 就我个人而言，后者或许更有价值。
 
+![科研成果与人的理解：两种可能的科研经历](assets/what-counts-as-progress.zh.png)
+
 马克思在[《资本论》第一卷](https://www.marxists.org/archive/marx/works/1867-c1/ch07.htm)中谈及劳动过程时写道，
 
 > By thus acting on the external world and changing it, he at the same time changes his own nature.
@@ -149,6 +153,8 @@ AutoML。
 从某种意义上说，**学习是在追溯人类如何认识世界，科研则是在参与这一认识过程的继续，以及改造世界的过程。**
 
 这也是为什么我决定将这两个原本相对独立的工作空间放在一起分享给大家。
+
+![学习与科研的两个工作空间及知识网络](assets/learning-research-workspace.zh.png)
 
 ## What's Inside
 
@@ -408,6 +414,8 @@ git diff HEAD...origin/main -- ResearchWorld/projects/_shared/skills/problem-fra
 
 **这大概就是我所期待的 Human–AI Co-Evolution（人机共同演化）。**
 
+![人与 Agent 的共同成长及个人工作空间的演化](assets/human-ai-coevolution.zh.png)
+
 ## Acknowledgements & License
 
 这个仓库源自我个人长期使用的科研与学习工作空间。受限于个人隐私、计算环境及第三方授权等因素，其中部分内容经过了脱敏、适配或移除。
@@ -418,7 +426,7 @@ git diff HEAD...origin/main -- ResearchWorld/projects/_shared/skills/problem-fra
 
 感谢所有愿意公开分享自己知识、经验与工具的人。
 
-本项目的原创内容采用 [MIT License](LICENSE) 授权。部分组件基于优秀的开源项目进行开发与改编，遵循其各自的许可证。具体来源、致谢与许可信息请参阅 [NOTICE.md](NOTICE.md)。
+本项目的原创内容采用 [MIT License](LICENSE) 授权。部分组件基于优秀的开源项目进行开发与改编，遵循其各自的许可证。具体来源、致谢与许可信息请参阅 [第三方来源与许可](LICENSES/README.md)。
 
 ## An Open Invitation
 

@@ -6,6 +6,8 @@ Reading OpenAI’s [essay on preserving human understanding in the age of superi
 
 **As we help AI agents get better at doing things for us, can they also help us get better at thinking and understanding?**
 
+![Why AutoResearch for Humans: from environment engineering to human understanding](assets/why-autoresearch.en.png)
+
 When I first started tinkering with skills for automated research, nearly all my attention went to the first half of that question. I wanted to know how much research an AI agent could do on its own.
 
 Earlier this year, we often had to spell out in prompts and skills what years of practice had taught us. That helped models handle complex tasks more reliably. If you’ve used [Superpowers](https://github.com/obra/superpowers), you’ve seen how much software engineering experience can go into a collection of skills.
@@ -80,6 +82,8 @@ We might spend months testing an idea we’re particularly fond of, only to disp
 
 For my part, I might value the second experience more.
 
+![Two hypothetical research experiences: scientific outcomes and human understanding](assets/what-counts-as-progress.en.png)
+
 Writing about the labor process in [*Capital*, Volume I](https://www.marxists.org/archive/marx/works/1867-c1/ch07.htm), Karl Marx observed,
 
 > By thus acting on the external world and changing it, he at the same time changes his own nature.
@@ -141,6 +145,8 @@ For me, the line between learning and research has always been blurry. A puzzle 
 In a sense, **learning lets us trace how people have come to understand the world. Research lets us take part in that continuing effort and in changing the world itself.**
 
 That’s why I decided to share these two workspaces together.
+
+![Learning and research workspaces and their knowledge network](assets/learning-research-workspace.en.png)
 
 ## What's Inside
 
@@ -396,6 +402,8 @@ What intrigues me most is that we can enlist AI itself to speed up that process.
 
 **That’s what I hope human–AI co-evolution might look like.**
 
+![Human–AI co-evolution and the evolution of a personal workspace](assets/human-ai-coevolution.en.png)
+
 ## Acknowledgements & License
 
 This repository grew out of the workspaces I use for research and learning. I’ve removed or adapted some material to protect privacy, accommodate different computing environments, and respect third-party licenses.
@@ -406,7 +414,7 @@ I’ve learned a great deal from open-source projects, published research, and o
 
 Thank you to everyone who shares their knowledge, experience, and tools.
 
-Original contributions are licensed under the [MIT License](LICENSE). This project builds on the work of the open-source community. Third-party components retain their respective licenses. See [NOTICE.md](NOTICE.md) for acknowledgements, sources, and licensing details.
+Original contributions are licensed under the [MIT License](LICENSE). This project builds on the work of the open-source community. Third-party components retain their respective licenses. See [Third-party licenses](LICENSES/README.md) for acknowledgements, sources, and licensing details.
 
 ## An Open Invitation
 

@@ -10,7 +10,7 @@
 - PDF SHA-256: `51ca5ef41af64c1d10c09db7c17163dad278daa451dc687d206193aed82c191c`
 - Slide credit: “Thanks to Alec Jacobson and Colin Raffel”
 - Earlier source: Alec Jacobson and Colin Raffel, [*Role-Playing Paper-Reading Seminars*](https://colinraffel.com/blog/role-playing-seminar.html), March 17, 2021. The slide is the source of the wording below; the article documents the earlier teaching method and role descriptions.
-- Keep both citations visible with the roles. The [course repository license](../../../../../LICENSES/MIT-MI.txt) is not proof of permission for third-party quotations; see [redistribution limits](../../../../../NOTICE.md#redistribution-limits).
+- Keep both citations visible with the roles. The [course repository license](../../../../../LICENSES/MIT-MI.txt) is not proof of permission for third-party quotations; see [source and license information](../../../../../LICENSES/README.md).
 
 The seven prompts below are transcribed verbatim from the official slide. Do
 not shorten, paraphrase, merge, rename, or silently omit them in a paper2html
