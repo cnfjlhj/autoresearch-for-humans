@@ -426,6 +426,8 @@ git diff HEAD...origin/main -- ResearchWorld/projects/_shared/skills/problem-fra
 
 感谢所有愿意公开分享自己知识、经验与工具的人。
 
+社区交流：[LINUX DO](https://linux.do/)。
+
 本项目的原创内容采用 [MIT License](LICENSE) 授权。部分组件基于优秀的开源项目进行开发与改编，遵循其各自的许可证。具体来源、致谢与许可信息请参阅 [第三方来源与许可](LICENSES/README.md)。
 
 ## An Open Invitation
