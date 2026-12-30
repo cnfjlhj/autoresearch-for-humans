@@ -1,0 +1,37 @@
+# ResearchWorld shared skill catalog — 26 consolidated skills (11 Layer 1 + 15 Layer 2).
+# Record types (tab-separated):
+#   group	<group-id>	<display-name>	<description>
+#   skill	<skill-name>	<group-id>	<requires>	<short-description>
+group	cognitive	科研认知核心	文献调研、问题构想、实验诊断与科研记忆（默认暴露）
+group	experiments	实验设计与工程	实验规划、科研工程、受控运行、监控与统计分析
+group	theory	公式与证明	公式推导、证明撰写、证明审查与多轮证明编排
+group	paper-core	评审写作与核验	科研评审、论文写作、编译投稿检查与证据诚信核验
+group	paper-visuals	绘图汇报与渲染	科研绘图、学术汇报 PPTX/Beamer、海报与 HTML 报告
+group	submission	审后与基金	审稿回复与重投、Overleaf 同步与基金申请
+group	orchestration	自主编排与演化	长程自主科研编排与 Skill 体系元优化
+skill	research-survey	cognitive	-	文献调研、问题发展史与创新性核查（含直达检索参考）
+skill	problem-framing	cognitive	-	问题定义、机制假设、思路重构与按需批量发散
+skill	experiment-diagnosis	cognitive	-	实验诊断、异常发现、机制解释与结果汇总
+skill	research-memory	cognitive	-	知识沉淀、跨项目关联、Research Taste 与授权 Wiki 维护
+skill	experiment-plan	experiments	-	探索与验证实验设计、控制变量与消融规划
+skill	research-engineer	experiments	-	科研代码实现、复现调试、受控训练与计划到执行衔接
+skill	run-experiment	experiments	-	本地与远端 GPU/NPU 受控实验启动
+skill	monitor-experiment	experiments	-	长程训练/实验监控与 WandB/loss 异常诊断
+skill	statistical-analysis	experiments	-	统计检验选型、前提检查、效应量/CI、多重比较校正与功效分析
+skill	formula-derivation	theory	-	研究公式推导、理论主线组织与符号核验
+skill	proof-writer	theory	-	严格数学证明撰写与补全
+skill	proof-checker	theory	-	独立跨模型严格数学证明审查与补漏
+skill	proof-orchestrator	theory	-	多轮有状态证明项目编排与交接包管理
+skill	research-review	paper-core	-	统一科研评审（思路/论文/写作/版本对比/对抗压测/外部评审）
+skill	paper-write	paper-core	-	统一学术论文写作（故事线/起草/润色压缩/范例学习/顶会适配）
+skill	paper-compile	paper-core	-	LaTeX 编译排错与按需顶会投稿前检查（submission-check）
+skill	integrity-audit	paper-core	-	统一研究诚信与证据核验（experiment/claim/citation/forensics）
+skill	scientific-visualization	paper-visuals	-	统一科研绘图（CCFA Python 数据图库/FigureSpec SVG/概念图设计）
+skill	academic-presentation	paper-visuals	-	统一学术汇报（可编辑 PPTX + 原生 OMML 公式/Beamer/讲稿精修）
+skill	paper-poster-html	paper-visuals	-	印刷级 HTML/CSS 学术海报与门控 PDF 输出
+skill	render-html	paper-visuals	-	Markdown/JSON 科研报告单文件 HTML 渲染
+skill	rebuttal	submission	-	统一审稿回复、修订台账、正式回复信与物理隔离重投
+skill	overleaf-sync	submission	-	Overleaf 双向 Git 同步与 token 安全防护
+skill	grant-proposal	submission	-	多资助机构基金申请书撰写（NSFC/NSF/KAKENHI/ERC 等）
+skill	research-pipeline	orchestration	-	目标与反馈驱动的长程自主科研编排（本地闭环 + 远端长程）
+skill	meta-optimize	orchestration	-	基于会话日志的 ResearchWorld Skill 与 Harness 元优化

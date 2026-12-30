@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "subject": "矩阵乘法的收缩维",
+  "language": "zh-CN",
+  "mode": "quick",
+  "assumptions": [
+    "m、k、n 均为正整数",
+    "示意格数编码轴结构，不代表真实维度"
+  ],
+  "tensors": [
+    {
+      "name": "X",
+      "kind": "value",
+      "dtype": "float",
+      "domain": "R",
+      "global_shape": ["m", "k"],
+      "local_shape": null,
+      "axes": [
+        {"name": "m", "meaning": "输出行或样本轴"},
+        {"name": "k", "meaning": "收缩特征轴"}
+      ],
+      "producer": "input",
+      "consumers": ["matmul"]
+    },
+    {
+      "name": "W",
+      "kind": "value",
+      "dtype": "float",
+      "domain": "R",
+      "global_shape": ["k", "n"],
+      "local_shape": null,
+      "axes": [
+        {"name": "k", "meaning": "收缩输入特征轴"},
+        {"name": "n", "meaning": "输出特征轴"}
+      ],
+      "producer": "parameter",
+      "consumers": ["matmul"]
+    },
+    {
+      "name": "Y",
+      "kind": "value",
+      "dtype": "float",
+      "domain": "R",
+      "global_shape": ["m", "n"],
+      "local_shape": null,
+      "axes": [
+        {"name": "m", "meaning": "输出行或样本轴"},
+        {"name": "n", "meaning": "输出特征轴"}
+      ],
+      "producer": "matmul",
+      "consumers": ["output"]
+    }
+  ],
+  "operations": [
+    {
+      "id": "matmul",
+      "type": "matmul",
+      "inputs": ["X", "W"],
+      "outputs": ["Y"],
+      "contracted_axes": ["k"],
+      "broadcast_axes": [],
+      "reduced_axes": [],
+      "notes": "X 的列轴 k 与 W 的行轴 k 收缩，保留 m 与 n"
+    }
+  ]
+}

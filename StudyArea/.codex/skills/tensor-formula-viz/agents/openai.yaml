@@ -1,0 +1,8 @@
+# Adapted from wdkns/wdkns-skills (22bcf90e), GPLv3: ../../GPL-3.0.txt.
+# StudyArea, 2026-12-30: localized labels and prompt; added implicit invocation policy.
+interface:
+  display_name: "看懂张量的每根轴"
+  short_description: "从一个输出元素解释矩阵和张量运算，绘制可校验的形状图"
+  default_prompt: "$tensor-formula-viz 画出这段运算，标出决定一个输出元素的输入位置和每一根轴。"
+policy:
+  allow_implicit_invocation: true

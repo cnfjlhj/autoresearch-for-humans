@@ -1,0 +1,4 @@
+interface:
+  display_name: "把讲座读成讲义"
+  short_description: "从讲座或播客整理中文讲义，保留可信时间点，验证排版和 PDF"
+  default_prompt: "$media-note-pdf 从这次讲座最关键的转折切入，保留时间和原话，制作中文讲义和 PDF。"

@@ -1,0 +1,256 @@
+{
+  "schema": 1,
+  "skills": {
+    "problem-framing": [{"id":"reframe", "any":["问题.{0,6}(问错|定义错|重新定义)|换个角度理解|重新(思考|定义|审视).{0,8}(问题|假设)|发展.{0,8}(想法|直觉)|竞争假设|reframe (the |this )?problem"]}],
+    "research-engineer": [{"id":"implementation", "any":["(复现|实现|迁移|调试).{0,14}(算法|机制|基线|方法|模型|代码|baseline)|把.{0,12}想法.{0,5}(实现|写成代码)|implement .{0,30}(algorithm|baseline|mechanism)"], "exclude":["不(要|用|必).{0,5}(实现|复现)"]}],
+    "statistical-analysis": [{"id":"inference", "any":["置信区间|显著性|统计检验|独立样本|效应量|统计功效|多重比较|confidence interval|effect size"]}],
+    "formula-derivation": [{"id":"derive", "any":["(推导|推出来|怎么推的|近似误差|公式的直觉|从公式看)|derive .{0,20}(formula|equation)"], "exclude":["(别|不用|不要)推导"]}],
+    "proof-writer": [{"id":"write-proof", "any":["证明(一下|这个|该|下列|如下|此|这条)|给.{0,6}(完整|严格|数学)证明|prove (this|the|that)"], "exclude":["(别|不要|无需|不用).{0,5}证明|检查.{0,10}证明"]}],
+    "proof-checker": [{"id":"check-proof", "any":["(查|核验|验证|看看|检验|审).{0,12}(证明|引理|推论)|证明.{0,12}(漏洞|有错|是否正确)|找.{0,6}反例|check .{0,10}proof"]}],
+    "proof-orchestrator": [{"id":"resume-proof", "any":["(接着|继续|跨轮|多轮|恢复).{0,12}(证明|证完|证明项目)|resume .{0,12}proof"]}],
+    "grant-proposal": [{"id":"grant", "any":["(写|起草|申请|改).{0,8}(基金|项目申请书|标书)|grant proposal"], "exclude":["不是.{0,6}(基金|申请书)"]}],
+    "rebuttal": [{"id":"answer-review", "any":["rebuttal|response letter|(回复|回应|答复).{0,10}(审稿|评审|reviewer)|重投(稿|论文)"]}],
+    "overleaf-sync": [{"id":"sync-state", "all":["overleaf","同步|推送|拉取|差异|状态|冲突|sync|push|pull"]}],
+    "academic-presentation": [{"id":"talk", "any":["(学术|组会|会议|论文).{0,8}(汇报|报告|演讲|讲稿)|幻灯片|\\bpptx?\\b|beamer|slides? deck"]}],
+    "paper-poster-html": [{"id":"poster", "any":["(学术|论文|会议|制作|做|检查).{0,5}海报|\\bposter\\b"]}],
+    "render-html": [{"id":"report-html", "all":["html|网页","渲染|报告|转成|生成|做成|展示|复用|沿用|render"],"exclude":["海报|poster|paper2html"]}],
+    "meta-optimize": [{"id":"skill-audit", "all":["skills?|技能","激活|触发|路由|使用情况|遵循|复盘|trigger|评估规则"]}],
+    "experiment-plan": [
+      {
+        "id": "experiment-plan",
+        "any": [
+          "\\b(?:plan|design|schedule|matrix|ablation)\\b.{0,80}\\b(?:experiment|evaluation|benchmark|sweep)\\b",
+          "\\b(?:experiment|evaluation|benchmark|sweep)\\b.{0,80}\\b(?:plan|design|schedule|matrix|ablation)\\b",
+          "(?:实验|消融|评测).{0,30}(?:计划|设计|矩阵|排期|方案)",
+          "(?:计划|设计|矩阵|排期|方案).{0,30}(?:实验|消融|评测)"
+        ]
+      }
+    ],
+    "monitor-experiment": [
+      {
+        "id": "monitor-experiment",
+        "all": [
+          "(?:monitor|watch|poll|keep checking|wait for|track status|监控|巡检|轮询|持续等待)",
+          "(?:experiment|training|run|job|process|terminal|receipt|pid|gpu|npu|wandb|实验|训练|任务|进程|收据|终态|显卡)"
+        ],
+        "clause": true,
+        "exclude": [
+          "(?:禁止|不要|别|不用|无需|暂不).{0,8}(?:监控|巡检|轮询|等待)"
+        ]
+      },
+      {
+        "id": "status-only",
+        "clause": true,
+        "any": [
+          "在跑(?:实验|训练|任务)?(?:了|的)?(?:吗|没|么)|(?:跑|运行)到哪(?:儿|里|一步)?了?|跑完了?(?:吗|没)|卡住了?(?:吗|没)",
+          "(?:实验|训练|任务).{0,16}(?:状态|进度|进展|运行情况|(?:跑|运行)[得的]?(?:怎么样|如何)|(?:启动|运行|提交|重跑|跑|恢复)(?:中|了)?(?:吗|没|么)|(?:是否|有没有|是不是).{0,6}(?:启动|在跑|运行|提交))",
+          "(?:看看|查查|查一下|只查|只看)(?:一下)?(?:进度|状态|进展|有没有在跑)",
+          "(?:是否|有没有|是不是).{0,8}(?:启动|运行|重跑|提交).{0,8}(?:实验|训练|任务)|(?:启动|运行|跑|提交)(?:实验|任务|训练)了?(?:吗|没|么)",
+          "\\b(?:check|report|show)\\b.{0,40}\\b(?:experiment|training|job|run)\\b.{0,20}\\b(?:status|progress)\\b"
+        ],
+        "exclude": [
+          "(?:不要|别|不用|无需).{0,6}(?:查|看|问)"
+        ]
+      }
+    ],
+    "run-experiment": [
+      {
+        "id": "run-experiment",
+        "any": [
+          "(?:先|只|就)跑(?:一个|1个|一组|一轮|1轮)(?:种子|seed|对照|小样|小实验)",
+          "\\b(?:run|rerun|launch|start|execute|submit|resume)\\b.{0,80}\\b(?:experiment|training|job|command|config|gpu|npu)\\b",
+          "\\b(?:experiment|training|job|command|config)\\b.{0,80}\\b(?:run|rerun|launch|start|execute|submit|resume)\\b",
+          "(?:运行|重跑|启动|提交|恢复).{0,30}(?:实验|训练|任务|命令|配置|GPU|NPU)",
+          "(?:实验|训练|任务|命令|配置).{0,30}(?:运行|重跑|启动|提交|恢复)",
+          "(?:安排|开跑|续跑|跑一下|跑个|跑)\\s*(?:这些|这组|这个|一组|一轮)?(?:实验|训练)(?!设计|计划|方案|排期)",
+          "(?:继续|接着).{0,8}(?:已批(?:准)?|已授权|已确认|之前|上次|中断)的?(?:实验|训练|矩阵)|(?:实验|训练).{0,8}(?:跑起来|接着跑|继续跑|续跑)",
+          "(?:按预算|自主|持续|继续).{0,6}(?:推进|跑完|执行).{0,8}(?:多轮实验|实验矩阵|已批(?:准)?的?实验)|(?:推进|开展|继续)长程自主科研"
+        ],
+        "clause": true,
+        "exclude": [
+          "(?:如果|假如|假设|翻译|模拟|他建议|好奇|已经|我已|是否应该|举例|引用|按钮|会怎样|会怎么样|会发生什么)|[“「`\\\"].{0,18}(?:启动|提交|运行|跑|恢复|安排|run|launch)",
+          "(?:别|不要|不用|无需|不必|禁止|不许|不准|不想|不能|暂不|不需要|不允许|不打算|不希望|没有|没).{0,10}(?:跑|运行|启动|提交|恢复|继续|安排|执行|推进|开展)|不(?:再|要)?(?:跑|重跑|运行|启动|提交|恢复|继续|安排|执行|推进|开展)",
+          "(?:只|仅)(?:想|要|是|希望)?(?:了解|知道|问|查|看|讨论|计划|设计|分析)|(?:是否|是不是|有没有|怎么|如何|要不要|需不需要|能否|何时|什么时候|什么条件|什么问题|了吗|了没|在运行|运行中|运行情况|状态|进度|跑完(?:了|没|吗|么)|到哪|在跑|吗$|么$|没$)",
+          "(?:讨论|解释|评估|考虑).{0,12}(?:启动|重跑|运行|安排|跑实验)|(?:运行|启动|重跑|安排)实验(?:的)?(?:计划|方案|步骤|命令|条件)",
+          "\\b(?:do not|don't|never|no need to|avoid|only (?:check|discuss)|status|progress|is running|has started)\\b"
+        ]
+      }
+    ],
+    "research-memory": [
+      {
+        "id": "resume-context-only",
+        "clause": true,
+        "any": [
+          "(?:上次|以前|当时|之前).{0,8}(?:为什么|怎么).{0,8}(?:放弃|决定|否定|改成|选了|选择)",
+          "(?:接着|接续|接上)(?:以前|之前|上次|前面|昨天)的?(?:工作|进度|任务|研究)?(?:再)?继续(?:嘛|吧|做|推进)?$",
+          "(?:恢复|找回|接上).{0,10}(?:研究上下文|科研交接|项目进度)|接着(?:以前|之前|上次)的研究$"
+        ],
+        "exclude": [
+          "(?:不要|别|不用|无需|暂不).{0,6}(?:接|恢复|找回)"
+        ]
+      }
+    ],
+    "research-pipeline": [
+      {
+        "id": "long-research-task",
+        "any": [
+          "(?:多阶段|端到端|全流程|长程|长期|自主|多轮).{0,12}(?:研究|科研|实验迭代|推进课题)",
+          "(?:研究|科研|课题).{0,10}(?:全流程|多阶段|持续推进|自主推进|连续迭代)",
+          "从(?:调研|选题|文献|实验设计).{0,30}到(?:实验|写作|论文|投稿)",
+          "(?:持续|自主|接力).{0,8}推进.{0,10}(?:课题|研究|科研项目)",
+          "(?:跨阶段接力|按预算迭代实验)"
+        ],
+        "exclude": [
+          "(?:不要|别|不用|无需|暂不).{0,6}(?:自主|持续|推进|全流程|多阶段|跨阶段)|(?:只|仅)(?:想|要|是)?(?:看|查|问).{0,16}(?:状态|进度)"
+        ]
+      }
+    ],
+    "experiment-diagnosis": [
+      {"id":"interpret-phenomenon", "any":["对照组.{0,8}(没有差异|没差别|反而|一样)|(?:理解|弄明白|解释).{0,8}(?:背后|机制)|(?:没提升|没涨|下降了).{0,10}(?:为什么|怎么回事)"]},
+      {
+        "id": "analyze-results",
+        "any": [
+          "\\b(?:analy[sz]e|interpret|compare)\\b.{0,80}\\b(?:results?|metrics?|curves?|tables?|runs?|ablations?)\\b",
+          "\\b(?:results?|metrics?|curves?|tables?|ablations?)\\b.{0,80}\\b(?:analy[sz]e|interpret|compare)\\b",
+          "(?:分析|解释|比较).{0,30}(?:结果|指标|曲线|表格|实验|消融)",
+          "(?:结果|指标|曲线|表格|消融).{0,30}(?:分析|解释|比较)"
+        ]
+      },
+      {
+        "id": "result-to-claim",
+        "all": [
+          "(?:result|evidence|finding|metric|table|figure|结果|证据|发现|指标|表格|图)",
+          "(?:claim|conclusion|statement|wording|主张|结论|表述|措辞)"
+        ]
+      }
+    ],
+    "research-survey": [
+      {
+        "id": "history", "clause": true,
+        "any": ["(?:最早|历史上|当初).{0,15}(?:定义|提出|发现|理解|研究).{0,8}(问题|概念|方法|理论)|研究脉络|思想演变|问题发展史|(?:人类|人们|科学家).{0,10}(?:如何|怎么).{0,12}(?:认识|发现|理解|解释)"],
+        "exclude": ["(?:别(?!的)|不要|不用|无需|不需要|翻译|(?:只|仅)(?:修)?改).{0,15}(?:历史|脉络|演变|发展史|人类|人们|科学家)"]
+      },
+      {
+        "id": "knowledge-source", "clause": true,
+        "any": ["(?:推荐|找|对比|比较|参考|通过|结合|从|翻翻).{0,8}(?:教材|教科书|经典著作|讲义|课程|史料|科学史)", "(?:开源实现|开源项目|开源代码|参考实现|开源缓存).{0,12}(?:怎么|如何|为什么|原理|机制|借鉴)", "(?:查|给|找|核对|确认).{0,18}(?:(?<![a-z])DOI(?![a-z])|BibTeX)|(?:论文|文献).{0,6}DOI.{0,4}(?:是什么|多少)"],
+        "exclude": ["翻译|只改|只要抄|只抄|排版|(?:别(?!的)|不要|不用|无需|不需要|不必).{0,12}(?:查|推荐|找|参考|教材|课程|开源|DOI)"]
+      },
+      {
+        "id": "intellectual-discovery", "clause": true,
+        "any": ["(?:别的|其他|别种|跨|相邻)(?:学科|领域).{0,12}(?:启发|借鉴|类比|反例|找灵感)", "(?:能给|能为|对).{1,12}(?:什么|哪些)(?:启发|借鉴)", "(?:换个|另一个)(?:学科|领域).{0,8}(?:看|想|解释)"],
+        "exclude": ["翻译|(?:别(?!的)|不要|不用|无需|不需要|不必).{0,15}(?:领域|学科|启发|借鉴|类比)"]
+      },
+      {
+        "id": "research-survey",
+        "clause": true,
+        "exclude": ["(?:别(?!的)|不要|不用|无需|不需要|不必|仅翻译|只翻译).{0,12}(?:调研|检索|查找|收集|对比|综述|文献|论文)|翻译.{0,6}[“「\\\"]|\\b(?:do not|don't|skip) (?:search|survey|review|collect)"],
+        "all": [
+          "(?:literature|papers?|prior work|related work|citations?|references?|文献|论文|相关工作|引用|参考文献)",
+          "(?:search|survey|review|find|collect|compare|调研|检索|查找|综述|收集|对比)"
+        ]
+      }
+    ],
+    "paper-write": [
+      {
+        "id": "paper-write",
+        "clause": true,
+        "any": [
+          "(?:起草|写|修改|改写|润色|重写|精简|压缩|改一改|改一下|改).{0,10}(?:论文|摘要|引言|稿件|手稿|定稿|这段|方法部分|相关工作)",
+          "(?:论文|摘要|引言|稿件|手稿|定稿|这段).{0,16}(?:润色|重写|精简|压缩|改写|保留原意|去掉?\\s*AI\\s*味|给.{0,4}diff)",
+          "\\b(?:draft|write|rewrite|polish|revise|compress)\\b.{0,40}\\b(?:paper|manuscript|abstract|introduction|section)\\b"
+        ],
+        "exclude": [
+          "(?:不要|先别|别|不用|无需|暂不).{0,6}(?:写|改|润色|精简|压缩)",
+          "(?:写|改)(?:个|一个)?(?:脚本|程序|代码)"
+        ]
+      }
+    ],
+    "paper-compile": [
+      {
+        "id": "paper-compile",
+        "all": [
+          "(?:latex|\\btex\\b|\\.tex\\b|paper|manuscript|论文|稿件|定稿|正文|表格)",
+          "(?:compile|build|render|编译|构建|渲染|(?:检查|确认|核对|查看|看看|看一下|看下|生成|输出).{0,12}PDF|PDF.{0,12}(?:排版|溢出|分页|检查|截断|重叠))"
+        ],
+        "clause": true,
+        "exclude": [
+          "(?:不要|别|不用|无需|暂不).{0,6}(?:编译|构建|渲染|生成|检查)"
+        ]
+      },
+      {
+        "id": "pdf-check",
+        "clause": true,
+        "any": [
+          "(?:检查(?:一下)?|确认|看看|看下|核对|生成|编译|渲染|导出|build|compile|render|verify)\\s*(?:实际|最终|定稿|编译后)?的?\\s*PDF",
+          "PDF.{0,10}(?:排版|表格溢出|截断|分页|重叠)|投稿检查"
+        ],
+        "exclude": [
+          "(?:不要|别|不用|无需|暂不).{0,6}(?:编译|构建|渲染|生成|检查)"
+        ]
+      }
+    ],
+    "integrity-audit": [
+      {"id":"table-comparability", "any":["(?:检查|核对|看看).{0,15}(?:结果|实验|数据).{0,12}(?:一张表|同一张表|可比|合并)"]},
+      {
+        "id": "experiment-audit",
+        "any": [
+          "\\b(?:audit|inspect)\\b.{0,80}\\b(?:experiment|run|training|receipt|result|metric|log)\\b",
+          "\\b(?:experiment|run|training|receipt)\\b.{0,80}\\b(?:audit|inspect)\\b",
+          "(?:审计|核查).{0,30}(?:实验|训练|运行|收据|结果|日志)",
+          "(?:实验|训练|运行|收据).{0,30}(?:审计|核查)"
+        ],
+        "exclude": [
+          "(?:别|不用|不要|无需)[^，,。！？!?；;]{0,6}(?:审计|核查)"
+        ]
+      },
+      {
+        "id": "paper-claim-audit",
+        "all": [
+          "(?:paper|manuscript|draft|section|论文|稿件|正文|章节)",
+          "(?:claim|evidence|overclaim|support|主张|证据|过度|支撑)",
+          "(?:audit|review|check|核查|审计|检查|审阅)"
+        ]
+      },
+      {
+        "id": "citation-audit",
+        "all": [
+          "(?:citation|reference|bibliography|bibtex|引用|参考文献|文献表)",
+          "(?:audit|verify|check|validate|审计|核验|检查|验证)"
+        ]
+      },
+      {
+        "id": "table-and-source-audit",
+        "all": [
+          "(?:论文|定稿|稿件|全文|全篇|正文|表格|合并.{0,6}表|表\\s*\\d+)",
+          "(?:核对|核查|检查|查查|看看|通查|复核|审一下|审查|有没有|是否|为什么|哪里|哪来|对不对)",
+          "(?:数据|数字|数值|来源|出处|空白|空缺|缺失|漏项|漏了|错位|对得上|一致|对齐)"
+        ],
+        "exclude": [
+          "(?:别|不用|不要|无需)[^，,。！？!?；;]{0,6}(?:核对|核查|检查|审查)"
+        ]
+      }
+    ],
+    "research-review": [
+      {
+        "id": "research-review",
+        "all": [
+          "(?:paper|manuscript|preprint|submission|conference draft|论文|稿件|投稿|手稿)",
+          "(?:review|reviewer|referee|critique|审稿|评审|审阅|审查)"
+        ],
+        "exclude": [
+          "(?:literature(?:[_ -].{0,40})?(?:review|survey)|文献综述|文献调研|调研相关领域)"
+        ]
+      }
+    ],
+    "scientific-visualization": [
+      {"id":"draw-mechanism", "any":["(?:反例|机制|实验结果|对比|原理).{0,8}画出来|画.{0,8}(?:机制图|对比图|误差棒|实验曲线)"]},
+      {
+        "id": "scientific-visualization",
+        "all": [
+          "(?:paper|manuscript|publication|论文|稿件|投稿)",
+          "(?:figure|plot|chart|diagram|图表|绘图|示意图)"
+        ]
+      }
+    ]
+  }
+}

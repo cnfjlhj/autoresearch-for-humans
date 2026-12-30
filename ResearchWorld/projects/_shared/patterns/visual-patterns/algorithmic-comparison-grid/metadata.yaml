@@ -1,0 +1,40 @@
+id: visual.algorithmic-comparison-grid
+title: Algorithmic Comparison Grid
+category: visual-pattern
+status: seed
+created_at: 2026-06-28
+source:
+  paper_title: "Dynamic Cheatsheet: Test-Time Learning with Adaptive Memory"
+  figure_label: "Figure 3"
+  figure_caption_summary: "Algorithmic illustration of Dynamic Cheatsheet variants and baseline methods."
+  local_reference_image: "references/dynamic-cheatsheet-figure3-algorithmic-grid.png"
+  acquisition_note: "User-provided screenshot saved from HAPI blob on 2026-06-28; keep as internal reference material."
+tags:
+  - method-comparison
+  - algorithmic-illustration
+  - pseudocode-grid
+  - memory-methods
+  - context-engineering
+  - test-time-learning
+  - baseline-comparison
+best_for:
+  - comparing methods that share a common control flow
+  - showing which modules are added or removed across baselines
+  - contrasting memory, retrieval, synthesis, curation, reflection, or verification mechanisms
+  - making an algorithm family legible before detailed implementation sections
+not_good_for:
+  - methods with unrelated workflows and no shared notation
+  - result-only comparisons
+  - figures that require detailed architecture internals
+core_trick:
+  - express every method using the same pseudocode grammar
+  - keep variable names shared across boxes
+  - give each method a compact bordered box
+  - use color to group method families or mechanism types
+  - annotate individual lines with semantic roles such as retrieval, memory curation, solution generation, or verification
+  - emphasize structural differences rather than prose descriptions
+reusable_for:
+  - ACE vs MCE vs Dynamic Cheatsheet comparison
+  - EquationalCheatsheet method positioning
+  - verifier-gated memory update diagrams
+  - ablation figures for memory/retrieval/curation modules

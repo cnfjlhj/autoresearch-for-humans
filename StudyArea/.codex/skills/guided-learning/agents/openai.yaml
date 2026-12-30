@@ -1,0 +1,4 @@
+interface:
+  display_name: "陪我想一想"
+  short_description: "从你的尝试接着聊，卡住再提示，能继续时把主动权还给你"
+  default_prompt: "$guided-learning 我想自己理解这个问题。先听我的思路，每次只给一个提示。"

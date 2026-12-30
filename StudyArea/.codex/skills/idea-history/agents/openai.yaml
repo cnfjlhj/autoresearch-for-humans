@@ -1,0 +1,4 @@
+interface:
+  display_name: "这个想法从哪来"
+  short_description: "从旧办法碰到的困难和原始证据，讲清一个概念为何出现"
+  default_prompt: "$idea-history 从当时的人遇到的问题讲起，给一小段原文，再解释它改变了什么。"

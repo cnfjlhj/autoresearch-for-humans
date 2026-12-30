@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "scope": "researchworld-shared-skills",
+  "note": "Final 26-skill consolidated roster (11 Layer 1 default prompt entries + 15 Layer 2 hidden on-demand specialists). Project-only skills live inside their own project directory; projectExposures remains empty.",
+  "defaultExposed": [
+    "research-survey",
+    "problem-framing",
+    "experiment-diagnosis",
+    "research-memory",
+    "experiment-plan",
+    "research-engineer",
+    "run-experiment",
+    "monitor-experiment",
+    "research-review",
+    "paper-write",
+    "paper-compile"
+  ],
+  "hiddenByDefault": [
+    "academic-presentation",
+    "formula-derivation",
+    "grant-proposal",
+    "integrity-audit",
+    "meta-optimize",
+    "overleaf-sync",
+    "paper-poster-html",
+    "proof-checker",
+    "proof-orchestrator",
+    "proof-writer",
+    "rebuttal",
+    "render-html",
+    "research-pipeline",
+    "scientific-visualization",
+    "statistical-analysis"
+  ],
+  "projectExposures": {}
+}

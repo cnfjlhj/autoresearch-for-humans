@@ -1,0 +1,38 @@
+--- a/main.py
++++ b/main.py
+@@ -38,7 +38,7 @@
+     search_file_impl,
+ )
+ 
+-from agents import Agent, OpenAIResponsesModel, Runner, function_tool, set_default_openai_client, set_tracing_disabled
++from agents import Agent, OpenAIResponsesModel, OpenAIChatCompletionsModel, Runner, function_tool, set_default_openai_client, set_tracing_disabled
+ from agents.model_settings import ModelSettings
+ from openai import AsyncOpenAI
+ 
+@@ -67,7 +67,7 @@
+ RETRY_DELAY = 10
+ 
+ 
+-async def run_agent_with_retry(agent, prompt: str, max_turns: int = 30) -> tuple[str, object]:
++async def run_agent_with_retry(agent, prompt: str, max_turns: int = 200) -> tuple[str, object]:
+     agent_name = agent.name
+     print(f"  [{agent_name}] starting ...")
+     for attempt in range(1, MAX_RETRIES + 1):
+@@ -135,7 +135,7 @@
+     harsh = Agent(
+         name="Harsh Critic",
+         instructions=load_prompts("harsh_critic.md", paper_access=PAPER_ACCESS_CHUNKED, no_cal=True),
+-        model=OpenAIResponsesModel(model=HARSH_MODEL, openai_client=api_client),
++        model=OpenAIChatCompletionsModel(model=HARSH_MODEL, openai_client=api_client),
+         tools=[read_file, grep_file],
+         model_settings=MODEL_SETTINGS,
+     )
+@@ -189,7 +189,7 @@
+     merger = Agent(
+         name="Merger",
+         instructions=load_prompts("merger.md", paper_access=PAPER_ACCESS_FILE, no_cal=NO_CAL),
+-        model=OpenAIResponsesModel(model=MERGER_MODEL, openai_client=api_client),
++        model=OpenAIChatCompletionsModel(model=MERGER_MODEL, openai_client=api_client),
+         tools=merger_tools,
+         model_settings=MODEL_SETTINGS,
+     )

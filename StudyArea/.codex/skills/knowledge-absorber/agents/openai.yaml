@@ -1,0 +1,4 @@
+interface:
+  display_name: "带着问题读原文"
+  short_description: "从一段原文或代码出发，把最容易跳过的那一步讲清楚"
+  default_prompt: "$knowledge-absorber 把这份材料读成一篇中文笔记，给关键原句和位置，把证据和解释分开。"

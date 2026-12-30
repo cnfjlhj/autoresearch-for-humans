@@ -1,0 +1,4 @@
+interface:
+  display_name: "换个场景试试"
+  short_description: "用一个陌生案例找出旧判断在哪些条件下还成立，保留真正的反例"
+  default_prompt: "$transfer-check 围绕我刚才的判断换一个情境，先不要告诉我考点。"

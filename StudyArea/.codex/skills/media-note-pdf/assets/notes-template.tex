@@ -1,0 +1,111 @@
+% StudyArea | XeLaTeX handout, layout rewritten 2026-12-30.
+% Adapted from the earlier StudyArea handout's interface, with a new layout.
+% Design lineage: wdkns/wdkns-skills at 22bcf90e, templates/tex/lecture.tex
+% and the video-note templates (GPLv3). See ../../SOURCES.md for provenance.
+% The repository MIT grant covers original work only, not upstream material.
+\documentclass[11pt,a4paper]{article}
+
+% Fill these fields in a working copy named lecture_notes.tex. Leave unknown
+% details empty. The handout author and the source speaker are different roles.
+\newcommand{\notetitle}{学习讲义}
+\newcommand{\notesubtitle}{}
+\newcommand{\noteauthors}{}
+\newcommand{\notedate}{\the\year 年\the\month 月\the\day 日}
+\newcommand{\sourcetype}{}
+\newcommand{\sourcechannel}{}
+\newcommand{\sourcepublishdate}{}
+\newcommand{\sourceduration}{}
+\newcommand{\sourceurl}{}
+\newcommand{\sourcecoverpath}{}
+
+\usepackage[inner=26mm,outer=26mm,top=25mm,bottom=26mm,footskip=12mm]{geometry}
+\IfFileExists{ctex.sty}{%
+  \usepackage[fontset=fandol,scheme=plain,UTF8]{ctex}%
+}{%
+  \usepackage{fontspec}
+  \XeTeXlinebreaklocale "zh"
+  \setmainfont{Noto Serif CJK SC}
+  \setsansfont{Noto Sans CJK SC}
+  \setmonofont{Noto Sans Mono CJK SC}
+}
+\usepackage{amsmath,amssymb,booktabs,graphicx,subcaption,float}
+\usepackage{etoolbox,listings,tikz}
+\usepackage[breakable,skins]{tcolorbox}
+\IfFileExists{pgfplots.sty}{\usepackage{pgfplots}\pgfplotsset{compat=1.18}}{}
+\usepackage{hyperref}
+
+\definecolor{NoteInk}{HTML}{1B3140}
+\definecolor{NoteTeal}{HTML}{00695F}
+\definecolor{NoteRust}{HTML}{983F21}
+\definecolor{NoteSlate}{HTML}{4B6071}
+\hypersetup{unicode,linktoc=all,colorlinks,linkcolor=NoteInk,urlcolor=NoteTeal,citecolor=NoteTeal}
+\renewcommand{\contentsname}{目录}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\renewcommand{\lstlistingname}{代码}
+\setcounter{tocdepth}{2}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em plus 0.12em minus 0.08em}
+\setlength{\emergencystretch}{2em}
+\linespread{1.16}
+\raggedbottom
+
+% A word as well as a color distinguishes each annotation in grayscale.
+\newtcolorbox{NoteAside}[3]{enhanced,breakable,frame hidden,sharp corners,
+  boxrule=0pt,borderline west={2pt}{0pt}{#1},colback=#1!4!white,
+  colbacktitle=#1!4!white,coltitle=#1,coltext=NoteInk,
+  left=4mm,right=4mm,top=1mm,bottom=3mm,toptitle=2mm,bottomtitle=0pt,
+  before skip=9pt,after skip=9pt,fonttitle=\sffamily\bfseries,
+  title={#2\enspace\textbar\enspace#3}}
+\newenvironment{knowledgebox}[1]{\begin{NoteAside}{NoteSlate}{概念}{#1}}{\end{NoteAside}}
+\newenvironment{importantbox}[1]{\begin{NoteAside}{NoteTeal}{关键}{#1}}{\end{NoteAside}}
+\newenvironment{warningbox}[1]{\begin{NoteAside}{NoteRust}{辨析}{#1}}{\end{NoteAside}}
+\lstset{basicstyle=\small\ttfamily,columns=fullflexible,keepspaces=true,
+  keywordstyle=\bfseries\color{NoteTeal},commentstyle=\color{NoteSlate},
+  stringstyle=\color{NoteRust},showstringspaces=false,breaklines=true,
+  frame=lines,rulecolor=\color{NoteSlate!45},framesep=5pt,captionpos=b}
+
+% Fields are separate paragraphs so long speaker lists and titles can wrap.
+\newcommand{\NoteField}[2]{%
+  \ifdefempty{#2}{}{\par\begingroup\hangindent=6em\hangafter=1%
+    \makebox[6em][l]{\sffamily\color{NoteSlate}#1}#2\par\endgroup}}
+\begin{document}
+\color{NoteInk}
+\hypersetup{pdftitle={\notetitle},pdfauthor={\noteauthors}}
+\begin{titlepage}
+  \raggedright
+  {\color{NoteTeal}\sffamily\bfseries StudyArea\hfill\notedate\par}
+  {\color{NoteTeal}\rule{\linewidth}{1.1pt}\par}
+  \vspace{2.4em}
+  {\sffamily\bfseries\fontsize{27}{37}\selectfont\notetitle\par}
+  \ifdefempty{\notesubtitle}{}{{\large\color{NoteSlate}\notesubtitle\par}}
+  \vfill
+  \ifdefempty{\sourcecoverpath}{}{%
+    \begin{center}
+      \includegraphics[width=\linewidth,height=.34\textheight,keepaspectratio]{\sourcecoverpath}
+    \end{center}\vfill}
+  {\color{NoteSlate!55}\rule{\linewidth}{.5pt}\par}
+  \NoteField{来源类型}{\sourcetype}
+  \NoteField{讲者或频道}{\sourcechannel}
+  \NoteField{发布于}{\sourcepublishdate}
+  \NoteField{时长}{\sourceduration}
+  \NoteField{讲义整理}{\noteauthors}
+  \ifdefempty{\sourceurl}{}{%
+    \par\small\href{\sourceurl}{\expandafter\nolinkurl\expandafter{\sourceurl}}\par}
+\end{titlepage}
+\tableofcontents
+\vspace{.75em}
+
+%% --- 正文内容开始 --- %%
+% Replace this short illustration with the material being discussed.
+\section{为什么总分相同，仍要看具体样本？}
+\textbf{教学示例。} 两位同学做同一套十道题，都答对了八道。只看成绩，能否判断他们可以互相讲解哪些题？
+
+\begin{knowledgebox}{两个八分的含义}
+分数记录答对的数量，没记录题号。先把两份答卷按题号对齐，再看哪几道题只有其中一人答对。
+\end{knowledgebox}
+
+\section{总结与延伸}
+如果两人错在同两题，答题结果完全一致。如果他们错的题没有交集，就有四道题的结果不同。仅凭总分无法在这两种情形之间做出判断。
+%% --- 正文内容结束 --- %%
+\end{document}

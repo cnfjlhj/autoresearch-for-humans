@@ -1,0 +1,4 @@
+interface:
+  display_name: "导出学习笔记"
+  short_description: "使用 Pandoc 转换笔记，逐项检查中文、插图、公式和引用"
+  default_prompt: "$pandoc 按我指定的格式导出笔记，保留原稿并检查公式、插图和引用。"

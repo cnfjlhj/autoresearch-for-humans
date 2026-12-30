@@ -1,0 +1,8 @@
+# Adapted from wdkns/wdkns-skills (22bcf90e), GPLv3: ../../GPL-3.0.txt.
+# StudyArea, 2026-12-30: revised labels and default prompt for source-preserving review.
+interface:
+  display_name: "校字幕与时间轴"
+  short_description: "核对中文 SRT 中的听写错误和时间轴，标出需要回听的片段"
+  default_prompt: "$subtitle-refine 请校对这份 SRT，保留原件并校验整份清理后的字幕。"
+policy:
+  allow_implicit_invocation: true

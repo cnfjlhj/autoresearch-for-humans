@@ -1,0 +1,100 @@
+\documentclass[tikz,border=8pt]{standalone}
+\IfFileExists{ctex.sty}{%
+  \usepackage[UTF8,fontset=fandol]{ctex}
+}{%
+  % Minimal XeLaTeX installation with system CJK fonts.
+  \usepackage{fontspec}
+  \setmainfont{Noto Serif CJK SC}
+  \setsansfont{Noto Sans CJK SC}
+  \setmonofont{Noto Sans Mono CJK SC}
+  \XeTeXlinebreaklocale "zh"
+  \XeTeXlinebreakskip=0pt plus 1pt
+  \renewcommand{\contentsname}{目录}
+}
+\usepackage{amsmath,amssymb,array}
+\usetikzlibrary{matrix,positioning,calc}
+
+\definecolor{tvTeal}{HTML}{4F8FA5}
+\definecolor{tvOrange}{HTML}{EE995B}
+\definecolor{tvViolet}{HTML}{8A74B5}
+\definecolor{tvInk}{HTML}{30343B}
+\definecolor{tvMuted}{HTML}{6F747C}
+\definecolor{tvPanel}{HTML}{F5F7F8}
+
+\tikzset{
+  tensor matrix/.style={
+    matrix of nodes,
+    nodes={
+      minimum width=5.4mm,
+      minimum height=5.4mm,
+      inner sep=0pt,
+      draw=white,
+      line width=0.7pt
+    },
+    column sep=0pt,
+    row sep=0pt,
+    left delimiter={[},
+    right delimiter={]}
+  },
+  stage/.style={font=\small\bfseries, text=tvMuted},
+  symbol/.style={font=\small, text=tvInk},
+  shape label/.style={font=\scriptsize, text=tvMuted},
+  operator/.style={font=\Large, text=tvInk},
+  meaning/.style={
+    draw=black!18,
+    rounded corners=2pt,
+    fill=tvPanel,
+    inner xsep=10pt,
+    inner ysep=9pt,
+    text width=14.0cm,
+    align=left,
+    font=\small,
+    text=tvInk
+  }
+}
+
+\begin{document}
+\begin{tikzpicture}[font=\small]
+  \node[font=\large, text=tvInk] (formula) at (0,3.05)
+    {$\mathbf{Y}=\mathbf{X}\mathbf{W},\qquad
+      (m\!\times\!k)(k\!\times\!n)\rightarrow(m\!\times\!n)$};
+  \node[stage] at (0,2.38) {看 $Y_{21}$ 这一格，用到了哪一行、哪一列？};
+
+  \matrix (X) [tensor matrix] at (-4.25,0.70) {
+    |[fill=tvTeal!19]| \phantom{0} & |[fill=tvTeal!19]| \phantom{0} & |[fill=tvTeal!19]| \phantom{0} & |[fill=tvTeal!19]| \phantom{0} \\
+    |[fill=tvTeal!92]| \phantom{0} & |[fill=tvTeal!92]| \phantom{0} & |[fill=tvTeal!92]| \phantom{0} & |[fill=tvTeal!92]| \phantom{0} \\
+    |[fill=tvTeal!19]| \phantom{0} & |[fill=tvTeal!19]| \phantom{0} & |[fill=tvTeal!19]| \phantom{0} & |[fill=tvTeal!19]| \phantom{0} \\
+  };
+  \node[symbol, below=6.7mm of X] (xlabel) {$\mathbf{X}$};
+  \node[shape label, below=0.6mm of xlabel] {$m\times k$};
+
+  \node[operator] at (-2.12,0.70) {$\times$};
+
+  \matrix (W) [tensor matrix] at (-0.35,0.70) {
+    |[fill=tvOrange!92]| \phantom{0} & |[fill=tvOrange!19]| \phantom{0} \\
+    |[fill=tvOrange!92]| \phantom{0} & |[fill=tvOrange!19]| \phantom{0} \\
+    |[fill=tvOrange!92]| \phantom{0} & |[fill=tvOrange!19]| \phantom{0} \\
+    |[fill=tvOrange!92]| \phantom{0} & |[fill=tvOrange!19]| \phantom{0} \\
+  };
+  \node[symbol, below=4mm of W] (wlabel) {$\mathbf{W}$};
+  \node[shape label, below=0.6mm of wlabel] {$k\times n$};
+
+  \node[operator] at (1.65,0.70) {$=$};
+
+  \matrix (Y) [tensor matrix] at (3.40,0.70) {
+    |[fill=tvViolet!19]| \phantom{0} & |[fill=tvViolet!19]| \phantom{0} \\
+    |[fill=tvViolet!92]| \phantom{0} & |[fill=tvViolet!19]| \phantom{0} \\
+    |[fill=tvViolet!19]| \phantom{0} & |[fill=tvViolet!19]| \phantom{0} \\
+  };
+  \node[symbol, below=6.7mm of Y] (ylabel) {$\mathbf{Y}$};
+  \node[shape label, below=0.6mm of ylabel] {$m\times n$};
+
+  \node[meaning, anchor=north] at (0,-2.31) {
+    \begin{tabular}{@{}>{\bfseries}p{1.25cm}p{12.15cm}@{}}
+      对齐 & 取 $X$ 的第 2 行和 $W$ 的第 1 列。两边都要有 $k$ 个元素。\\[3pt]
+      求和 & $Y_{21}=\sum_{r=1}^{k} X_{2r}W_{r1}$。每一对相乘，所有乘积相加，得到紫色深格。\\[3pt]
+      形状 & $X\in\mathbb R^{m\times k},\ W\in\mathbb R^{k\times n},\ Y\in\mathbb R^{m\times n}$。图中取 $m=3,\ k=4,\ n=2$。
+    \end{tabular}
+  };
+\end{tikzpicture}
+\end{document}

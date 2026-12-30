@@ -1,0 +1,4 @@
+interface:
+  display_name: "几份材料一起读"
+  short_description: "把文章、代码和视频放在一起，找出同一个问题上的分歧与依据"
+  default_prompt: "$learning-material-orchestrator 请对照这几份材料，找出说法不一致的地方，保留原话和定位。"
