@@ -1,0 +1,12 @@
+{
+  "name": "autoresearch-for-humans-reflect",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Optional, non-blocking recall cards for Pi and offline browsers",
+  "license": "MIT",
+  "keywords": ["pi-package"],
+  "pi": { "extensions": ["./index.js"] },
+  "peerDependencies": { "typebox": "*", "@earendil-works/pi-tui": "*" },
+  "scripts": { "test": "node --test test/*.test.mjs" }
+}

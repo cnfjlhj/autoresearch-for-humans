@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Reflect · 回忆卡</title>
+<style>
+:root { color-scheme:light dark; --paper:#fff; --page:#f1f4f1; --text:#1c3435; --muted:#526b68; --accent:#096855; --tint:#e5f5ed; --line:#cfdfd9; --on:#fff }
+@media(prefers-color-scheme:dark){ :root { --page:#111a1d; --paper:#1a272a; --text:#e4efec; --muted:#afc6c2; --accent:#80dfbb; --tint:#203f39; --line:#3d5454; --on:#102523 } }
+* { box-sizing:border-box } [hidden] { display:none!important }
+body { margin:0; padding:14px; background:var(--page); color:var(--text); font:16px/1.65 system-ui,sans-serif; overflow-wrap:anywhere }
+main { max-width:640px; margin:auto } header, nav, .buttons { display:flex; flex-wrap:wrap; align-items:center; gap:10px }
+header { justify-content:space-between; margin-bottom:12px } header strong { font:600 25px Georgia,serif; color:var(--accent) }
+small, footer { color:var(--muted); font-size:13px } footer { margin:14px 4px }
+article, #lesson { background:var(--paper); border:1px solid var(--line); border-radius:18px; padding:clamp(15px,4vw,24px) }
+#lesson { margin:12px 0; border-left:4px solid var(--accent) } p { margin:6px 0; white-space:pre-wrap }
+#kind { font-weight:650; color:var(--accent) } h1 { font-size:clamp(19px,4vw,24px); line-height:1.45; margin:8px 0 16px }
+button, textarea { color:inherit; background:var(--paper); border:1px solid var(--line); border-radius:11px; font:inherit }
+button { cursor:pointer; padding:8px 14px; min-height:42px; font-size:14px }
+button.primary, button[aria-pressed=true] { color:var(--on); background:var(--accent); border-color:var(--accent) }
+button:disabled { opacity:.48; cursor:default } button:focus-visible, textarea:focus-visible, label:focus-within { outline:3px solid var(--accent); outline-offset:2px }
+textarea { display:block; width:100%; padding:12px; min-height:88px; resize:vertical; background:var(--page); margin:10px 0; line-height:1.55 }
+#choices label { display:flex; align-items:baseline; gap:10px; padding:11px 13px; margin:9px 0; border:1px solid var(--line); border-radius:12px; cursor:pointer }
+#choices label:has(:checked) { background:var(--tint); border-color:var(--accent) } input { flex:none; accent-color:var(--accent); width:17px; height:17px; margin:0; transform:translateY(3px) }
+.buttons { margin-top:14px } .plain { background:none; border:0; color:var(--muted); padding:6px 3px }
+#hint, .panel { background:var(--tint); padding:14px; border-radius:12px; margin:12px 0 } #mine { max-height:150px; overflow:auto }
+summary { color:var(--accent); cursor:pointer } #status { margin:0 0 8px; font-weight:600 }
+</style>
+</head>
+<body>
+<main>
+<header><strong>Reflect.</strong><small id="tag"></small></header>
+<nav id="tabs" aria-label="Examples"></nav>
+<details id="lesson" hidden open><summary id="lessonTitle"></summary><p id="explanation"></p></details>
+<article>
+<div id="paused" hidden><p id="parked"></p><button id="resume"></button></div>
+<div id="card">
+<small id="kind"></small><h1 id="question"></h1>
+<div id="input">
+<details id="options"><summary id="choose"></summary><div id="choices" role="group" aria-labelledby="question"></div></details>
+<label for="note" id="label"></label><textarea maxlength="2000" id="note" autocomplete="off" spellcheck="false"></textarea>
+<div class="buttons"><button id="submit" class="primary" disabled></button><button id="hintButton"></button><button id="later" class="plain"></button></div>
+<p id="hint" hidden></p><button id="forgot" class="plain"></button>
+</div>
+<div id="result" hidden>
+<p id="status" role="status"></p><small id="attempt"></small><p id="mine"></p>
+<div class="panel"><strong id="referenceTitle"></strong><p id="key"></p><p id="reference"></p><small id="evidence"></small></div>
+<details id="challenge"><summary id="challengeTitle"></summary><p id="challengeText"></p></details>
+<div class="buttons"><button id="retry"></button></div>
+</div>
+</div>
+</article>
+<footer id="privacy"></footer>
+</main>
+<script id="cards" type="application/json">[
+ {"mode":"single","lesson":"旧版从 40 次尝试里找到 8 个好方案，新版从 120 次里找到 12 个。总产出增加，但单次成功率从 20% 降至 10%。","question":"下次有人说“好方案更多，所以单次搜索更有效”，你会先追问什么？","options":["两个版本各自尝试了多少次？","最好的那个方案有多好？","新版方案的总数是不是更大？"],"key":[1],"reference":"总数受尝试次数影响。先确认比较单位，再用同样的成功标准计算每次尝试的成功率。最好的方案有多好，是另一个值得问的问题。","evidence":"合成记录：旧版 8/40，新版 12/120。","hint":"哪个量决定了分母？"},
+ {"mode":"multiple","lesson":"一次对照中，两个分类器各在同一批 100 道题中答对了 80 道。相同的平均表现并不意味着逐题判断相同。","question":"两者在同一批 100 道题上各答对 80 道。哪些情况可能发生？","options":["两者错的是同一批 20 道题。","两者合起来在 50 道题上至少有一个答错。","两者的错题完全不重合。"],"key":[1,3],"reference":"两个各有 20 个元素的错题集合可以完全重合，也可以互不相交。并集最大为 40，不可能达到 50。","evidence":"合成记录：同一批 100 道题，每个分类器各答错 20 道。","hint":"想想两个集合的交集最小和最大能是多少。"},
+ {"mode":"free","lesson":"两份报告都认为一种方法有效，但它们引用的是同一次实验。独立复现的数量没有因为多了一份报告而增加。","question":"如果三篇新文章也都支持同一个结论，你会怎样查它们到底提供了几份独立证据？","reference":"沿引用查到原始数据、采样过程和实验。不同表述可能共享证据；使用相同数据但不同分析，也不等于完全独立复现。","evidence":"教学假设：报告数量已知，独立的数据来源数量未知。","hint":"相同实验产生的论文、新闻和讲义能互相作证吗？"}
+]</script>
+<script>
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const cards = JSON.parse($('cards').textContent).map(c=>({options:[],key:[],...c}));
+  const zh = /[\u3400-\u9fff]/u.test(cards[0].question);
+  const tr = (a,b) => zh ? a : b;
+  document.documentElement.lang = zh ? 'zh-CN' : 'en';
+  const modes = {single:tr('单选','Single choice'),multiple:tr('多选','Select all that apply'),free:tr('自由回忆','Free recall')};
+  const labels = {
+    tag:tr('可稍后回答 · 不影响主任务','Optional · No one is waiting'),lessonTitle:tr('先读结论 · 合成示例','Worked example'),
+    choose:tr('展开选项，或先写下自己的想法','See choices, or write your own answer first'),
+    parked:tr('问题已收起，草稿仅在本页保留。','Paused. Your draft stays on this page.'),resume:tr('继续想','Resume'),
+    submit:tr('对照参考','Compare'),later:tr('稍后再想','Later'),hintButton:tr('看提示','Hint'),forgot:tr('没想起来，先看解释','Show the explanation instead'),
+    referenceTitle:tr('作答前的参考判断','Reference prepared in advance'),retry:tr('清空重试','Try again'),
+    challengeTitle:tr('如果我不同意呢？','Disagree?'),challengeText:tr('先核对原始条件、比较单位和证据。参考也可能有错；如果你的解释成立，不必为了匹配它而改答案。','Check the assumptions, units and evidence. The reference can be wrong. Keep a defensible alternative.'),
+    privacy:tr('仅在本页核对，不上传或保存回答。关闭或刷新会清除草稿。自由文本不自动评分。','Checked on this page only. Answers are not sent or saved. Refreshing clears drafts. No automatic grading of free text.')
+  };
+  for (const [id,value] of Object.entries(labels)) $(id).textContent=value;
+  const blank=()=>({note:'',selected:[],hint:false,paused:false,done:false,revealed:false,optionsOpen:false});
+  const states=cards.map(blank);
+  let active=0;
+  function refreshButton(){
+    const s=states[active];
+    $('submit').disabled=!s.selected.length && !s.note.trim();
+  }
+  function showResult(c,s){
+    const missed=c.key.filter(n=>!s.selected.includes(n));
+    const extra=s.selected.filter(n=>!c.key.includes(n));
+    const status=[];
+    if(s.revealed || !s.selected.length) status.push(tr('自行对照，不自动判分','Self-check, no automatic grade'));
+    else if(!missed.length && !extra.length) status.push(tr('和预设选择一致','Matches the key'));
+    else {
+      status.push(tr('与预设选择不同','Different from the key'));
+      if(missed.length) status.push(tr('未选到：','Not selected: ')+missed.join(', '));
+      if(extra.length) status.push(tr('额外选择：','Outside the key: ')+extra.join(', '));
+    }
+    $('status').textContent=status.join(' · ');
+    $('attempt').textContent=(s.revealed ? tr('先看解释','Revealed') : tr('我的回答','My attempt')) + (s.hint ? tr(' · 用过提示',' · With a hint') : '');
+    const describe=ids=>ids.map(n=>n+'. '+c.options[n-1]).join('\n');
+    $('mine').textContent=[describe(s.selected),s.note.trim()].filter(Boolean).join('\n');
+    $('key').textContent=describe(c.key); $('reference').textContent=c.reference;
+    $('evidence').textContent=tr('依据：','Evidence: ')+c.evidence;
+  }
+  function render(){
+    const c=cards[active],s=states[active];
+    for(const [i,tab] of [...$('tabs').children].entries()) tab.setAttribute('aria-pressed',String(i===active));
+    $('lesson').hidden=!c.lesson;
+    $('explanation').textContent=c.lesson || '';
+    $('paused').hidden=!s.paused; $('card').hidden=s.paused;
+    $('kind').textContent=modes[c.mode]; $('question').textContent=c.question;
+    $('input').hidden=s.done; $('result').hidden=!s.done; $('challenge').open=false;
+    $('options').hidden=!c.options.length;
+    $('options').open=s.optionsOpen;
+    $('choices').replaceChildren();
+    c.options.forEach((text,i)=>{
+      const label=document.createElement('label'),el=document.createElement('input');
+      el.type=c.mode==='single'?'radio':'checkbox';el.name='pick';el.value=String(i+1);el.checked=s.selected.includes(i+1);
+      el.onchange=()=>{
+        s.selected=Array.from($('choices').querySelectorAll('input:checked'),node=>Number(node.value));
+        refreshButton();
+      };
+      const title=document.createElement('span');title.textContent=`${i+1}. ${text}`;label.append(el,title);$('choices').append(label);
+    });
+    $('label').textContent=c.mode==='free'?tr('试着用自己的话解释','Explain in your own words'):tr('也可以只写理由，或提出另一种解释','Optional: give a reason or an alternative instead');
+    $('note').value=s.note;
+    $('hintButton').hidden=!c.hint || s.hint; $('hint').hidden=!s.hint; $('hint').textContent=s.hint?c.hint:'';
+    if(s.done) showResult(c,s);
+    else for(const id of ['status','attempt','mine','key','reference','evidence']) $(id).textContent='';
+    refreshButton();
+  }
+  if(cards.length>1) cards.forEach((c,i)=>{
+    const btn=document.createElement('button');btn.textContent=modes[c.mode];btn.onclick=()=>{active=i;render()};$('tabs').append(btn);
+  });
+  $('options').ontoggle=()=>{states[active].optionsOpen=$('options').open};
+  $('note').oninput=()=>{states[active].note=$('note').value;refreshButton()};
+  $('hintButton').onclick=()=>{states[active].hint=true;render()};
+  $('later').onclick=()=>{states[active].paused=true;render()};
+  $('resume').onclick=()=>{states[active].paused=false;render()};
+  $('submit').onclick=()=>{if(!$('submit').disabled){states[active].done=true;render()}};
+  $('forgot').onclick=()=>{states[active].revealed=states[active].done=true;render()};
+  $('retry').onclick=()=>{states[active]=blank();render()};
+  render();
+})();
+</script>
+</body></html>

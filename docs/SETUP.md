@@ -29,6 +29,7 @@ ResearchWorld/core/taste/index.md supplies the original reasoning and case forma
 
 Use ResearchWorld/core/capabilities.md as the portable registry. Write your own machines and paths in an ignored capabilities.local.md; do not add secrets. Examples that refer to <ResearchWorld-root>, <StudyArea-root> or <paper2html-root> require substitution using the actual checkout.
 
+- [Reflect · 回忆卡](../tools/reflect/README.md): try single choice, multiple choice or free recall in a standalone offline page, or load the optional Pi extension with `pi -e ./tools/reflect` from the checkout root. Practice never requires the agent to wait for your reply.
 - Research tools in projects/_shared/tools: check Python version, source requirements, dependencies and policy. External retrieval needs a network route and respected privacy limits.
 - Remote experiment work: establish a host-specific policy, scheduler/launcher, resources and budget. Do not create a queue or watcher merely because one exists.
 - Media: set MEDIA_REMOTE_HOST to an explicitly approved SSH alias, or supply --host. Provisioning is an explicit separate action. Optional CC_CONNECT_ROOT points to a compatible delivery bridge; ordinary native delivery is preferable.
