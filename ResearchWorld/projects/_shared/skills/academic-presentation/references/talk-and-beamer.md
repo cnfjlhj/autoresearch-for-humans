@@ -314,7 +314,7 @@ If page count differs significantly from outline (>2 slides off), investigate.
 Send the slide outline + selected LaTeX frames to host-configured reviewer model xhigh:
 
 ```text
-# Independent reviewer call (see ../shared-references/reviewer-routing.md):
+# Independent reviewer call (see ../../shared-references/reviewer-routing.md):
   model: host-configured reviewer model
   reasoning_effort: xhigh
   message: |

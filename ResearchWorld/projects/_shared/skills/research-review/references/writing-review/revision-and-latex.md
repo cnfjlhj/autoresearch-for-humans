@@ -4,7 +4,7 @@
 
 Use this file to convert evidence-backed writing-review findings into concrete improvements. Diagnose the actual confusion, revise its cause, and close it when the affected text and evidence satisfy the stated condition.
 
-Before producing a revision plan, load `review-checklists.md` in this directory and apply its writing-revision checks. Scientific re-scoring or acceptance-style judgment selects the scientific/full mode of this same reviewer skill; writing perspectives alone keep writing scope. Requested manuscript edits belong to `paper-write`.
+Before producing a revision plan, use the [Revision Planning Checklist](rubric-and-protocol.md#revision-planning-checklist) in this directory. Scientific re-scoring or acceptance-style judgment selects the scientific/full mode of this same reviewer skill; writing perspectives alone keep writing scope. Requested manuscript edits belong to `paper-write`.
 
 ## Action Classes
 

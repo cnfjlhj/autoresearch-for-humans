@@ -2,7 +2,7 @@
 
 # Plot Inspiration Map
 
-This map records design ideas to borrow conceptually from open-source visualization projects. The [optional CCFA-Skills source registry](../../../../_library/external/CCFA-Skills/ccf-common/references/source-registry.yaml) records URLs and verification dates when that separate checkout is available. Load a source only for an unresolved choice; these are not runtime dependencies.
+This map records design ideas to borrow conceptually from open-source visualization projects. The [optional CCFA-Skills source registry](https://github.com/mikubaka88/CCFA-Skills/blob/1789695887b62e2a04226e26ff5e127ec6212625/ccf-common/references/source-registry.yaml) records URLs and verification dates when that separate checkout is available. Load a source only for an unresolved choice; these are not runtime dependencies.
 
 ## Useful Ideas To Borrow
 
@@ -30,7 +30,7 @@ Use `resources/python/ccfa_figure_library.py route` for a new chart choice and `
 
 `resources/figure-library/studies.json` contains 78 design cards from 43 papers: 75 newly inspected figure records plus 3 reused visual records. Cards distinguish the observed composition, its rationale, required fields, fusion opportunities, caveats, and Python panel plan. Query one card with `studies --id <study-id>`; use `reproduce <study-id> --demo` for an explicitly simulated design adaptation. Reconstructing an analytical arrangement does not reproduce the paper's numerical results. Source IDs resolve to the shared source registry; original paper artwork is not bundled.
 
-The separate compressed metadata inventory contains 54,890 records across 18 declared coverage entries for the 2025–2026 publication years. Query `resources/python/ccfa_figure_corpus.py --coverage` for available editions, tracks and gaps; use bounded title queries when discovering another useful paper. A metadata record is not a figure-inspection record. The bundled inventory covers the listed conference proceedings and declared Nature AI-related journal scopes rather than every AI-related article across all Nature journals.
+The upstream compressed paper inventory is optional and not shipped. If you have an authorized copy of its `corpus.json` and `papers.jsonl.gz`, run `python3 resources/python/ccfa_figure_corpus.py --corpus-dir <inventory-directory> --coverage` from the Skill directory. Check actual editions and gaps before searching. A metadata record is not a figure-inspection record.
 
 Keep scientific fit ahead of novelty in appearance. The router first matches meaning and data fields, then chooses naturally among equally suitable alternatives, with optional task-owned accepted-use history. Users do not need a seed. Do not rotate charts during a local edit. Fusion preserves observation correspondence, denominators, scales and category identity; a visually similar matrix, composition or distribution with a different denominator is not an interchangeable panel.
 

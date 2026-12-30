@@ -4,7 +4,7 @@
   "verified_at": "2026-11-25",
   "source": "https://media.icml.cc/Conferences/ICML2027/styles/icml2027.zip",
   "archive_sha256": "52384a2a4f32e562755e44ced55a58f857f8706425f2f04904190f613531801e",
-  "scope": "Official linked archive. The precompiled example_paper.pdf is omitted. All source inputs, including the style figure, are included.",
+  "scope": "Manifest only: reference hashes for selected files in the official linked archive. Obtain authorized source files separately.",
   "files": [
     {
       "path": "algorithm.sty",

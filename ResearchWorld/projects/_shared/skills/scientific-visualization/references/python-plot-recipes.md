@@ -52,13 +52,14 @@ Routing starts with the current paper: its claim, section, observation unit, dat
 
 `explain <kind>` returns the design rationale, required fields, misuse cautions and fusion role. A fusion plan connects analytical roles rather than filling a panel quota: for example, matched changes, baseline-dependent benefit and agreement can share one figure only when their observations and units support those views. Reuse entity IDs/colors, state denominator and uncertainty meaning, align comparable axes, and keep unrelated scales distinct. The binned group-composition component preserves literal bin positions and widths so it can share an x axis with counts; its empty bins remain unknown, not fabricated zeros.
 
-`studies --id <study-id>` reads one inspected paper design card; `reproduce <study-id> --demo --out <base-path>` creates an explicitly simulated Python adaptation of its analytical arrangement. `--data <path>` uses supplied study data instead. The corpus command searches **54,890 paper metadata records** across the declared 2025–2026 inventories:
+`studies --id <study-id>` reads one inspected paper design card; `reproduce <study-id> --demo --out <base-path>` creates an explicitly simulated Python adaptation of its analytical arrangement. `--data <path>` uses supplied study data instead. The separate upstream paper inventory is not included. With an authorized copy of `corpus.json` and `papers.jsonl.gz` in `$CORPUS_DIR`, check coverage before querying:
 
 ```bash
-python3 "$VIS/resources/python/ccfa_figure_corpus.py" --query calibration --venue ICLR --year 2025 --limit 3
+python3 "$VIS/resources/python/ccfa_figure_corpus.py" --corpus-dir "$CORPUS_DIR" --coverage
+python3 "$VIS/resources/python/ccfa_figure_corpus.py" --corpus-dir "$CORPUS_DIR" --query calibration --venue ICLR --year 2025 --limit 3
 ```
 
-Inventory coverage and inspected figures are tracked separately: **78 design cards from 43 papers**, including **75 newly inspected cards and 3 reused visual records**, document actual design observations. `ccfa_figure_corpus.py --coverage` lists the 18 coverage records, publication gaps and listing scope. Metadata search does not imply a paper's figures were inspected or reproduced. Use the selected paper only when a missing design question warrants reading it, not as a compulsory batch retrieval.
+Inventory coverage and inspected figures are tracked separately: **78 design cards from 43 papers**, including **75 newly inspected cards and 3 reused visual records**, document actual design observations. The coverage command reports the inventory's scope and gaps. Metadata search does not imply a paper's figures were inspected or reproduced. Use the selected paper only when a missing design question warrants reading it, not as a compulsory batch retrieval.
 
 Exports retain the specification, reproducible Python source and default PNG at one canonical base path; SVG/PDF require explicit format selection. `compose --spec` consumes supplied panel data and never falls back to demo values. Explicit demo exports identify their synthetic numbers; paper values or original artwork are not bundled. Keep original-paper attribution in the central source registry and selected design cards.
 

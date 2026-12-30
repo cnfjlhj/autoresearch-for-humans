@@ -43,7 +43,8 @@ The supplied sample omits the mandatory section required by the current online i
 When submission checking is requested and `paper-compile` / venue CFP verification is installed, run:
 
 ```bash
-python ccf-submission-checker/scripts/check_cvpr2027.py --tex path/to/main.tex --stage review --pdf path/to/main.pdf
+# From the ResearchWorld root:
+python3 projects/_shared/skills/paper-compile/scripts/check_cvpr2027.py --tex path/to/main.tex --stage review --pdf path/to/main.pdf
 ```
 
 The checker follows local TeX inputs, tests mode/year/style, statement presence/order and available PDF properties. For a PDF exceeding eight pages, provide `--main-pages` only after inspecting the true main-text boundary; references/statement pages alone do not prove an overlength paper. Its report distinguishes failures and facts that local inspection cannot establish. It neither uploads nor submits files. Keep logs under the existing task build directory.

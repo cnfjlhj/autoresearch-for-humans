@@ -46,7 +46,8 @@ The official examples illustrate formatting. Replace their sample text, acknowle
 From the CCFA root, the local check for an ARR short paper is:
 
 ```bash
-python ccf-submission-checker/scripts/check_acl2027.py --track short --tex path/to/main.tex --pdf path/to/main.pdf
+# From the ResearchWorld root:
+python3 projects/_shared/skills/paper-compile/scripts/check_acl2027.py --track short --tex path/to/main.tex --pdf path/to/main.pdf
 ```
 
 Use `--track long` for long papers and `--stage camera-ready` for an accepted ACL 2027 paper. The preflight inspects the template, Limitations, PDF Author metadata and page sizes. Supply `--main-pages` only after inspecting the compiled main-content boundary. Check visible anonymity, actual AI assistance, the Responsible NLP form, and the ARR/ACL workflow separately. Resolve a heading the tool cannot detect against the rendered PDF.

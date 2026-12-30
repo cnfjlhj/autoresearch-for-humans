@@ -1,4 +1,6 @@
 """Policy regressions for the bounded CVPR 2027 local checker."""
+from hashlib import sha256
+import json
 from pathlib import Path
 import shutil
 import tempfile
@@ -8,11 +10,39 @@ from unittest.mock import patch
 import check_cvpr2027 as checker
 
 
+class ExternalStyleTests(unittest.TestCase):
+    def test_authorized_kit_when_present(self):
+        manifest = json.loads((checker.KIT / 'template-source.json').read_text(encoding='utf-8'))
+        self.assertEqual(manifest['venue'], 'CVPR')
+        expected = next(row['sha256'] for row in manifest['files'] if row['path'] == 'cvpr.sty')
+        style = checker.KIT / 'cvpr.sty'
+        if not style.exists():
+            self.skipTest('Optional CVPR style not installed; manifest only')
+        self.assertEqual(sha256(style.read_bytes()).hexdigest(), expected)
+
 class CVPRChecks(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory(prefix="ccfa-cvpr2027-")
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
+        # Exercise the real digest comparison without publishing conference styles.
+        # When either external fixture is installed, require the complete pair.
+        old = checker.ROOT / 'assets/latex-templates/CVPR/cvpr.sty'
+        if not (checker.KIT / 'cvpr.sty').exists() and not old.exists():
+            fixture = self.root / 'synthetic'
+            legacy = fixture / 'assets/latex-templates/CVPR'
+            kit = legacy / '2027'
+            kit.mkdir(parents=True)
+            (legacy / 'cvpr.sty').write_bytes(b'% synthetic legacy fixture')
+            style = b'% synthetic fixture\n        \\def\\pid{\\parbox}\n'
+            (kit / 'cvpr.sty').write_bytes(style)
+            (kit / 'template-source.json').write_text(json.dumps({
+                'files': [{'path': 'cvpr.sty', 'sha256': sha256(style).hexdigest()}],
+                'equivalent_styles': [{'sha256': sha256(style.replace(b' ' * 8, b' ' * 4)).hexdigest()}],
+            }), encoding='utf-8')
+            paths = patch.multiple(checker, KIT=kit, ROOT=fixture)
+            paths.start()
+            self.addCleanup(paths.stop)
         shutil.copy2(checker.KIT / "cvpr.sty", self.root / "cvpr.sty")
         self.tex = self.root / "main.tex"
         self.base = r"""\documentclass[10pt,twocolumn,letterpaper]{article}

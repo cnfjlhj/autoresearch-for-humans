@@ -233,7 +233,14 @@ class CitationIntegrity(unittest.TestCase):
  title="An {\"O}mega {Study}
  of {TeX}", publisher=press, year=2000, month=jan)
 '''
-        for text, count in ((AUDIT, 2), (ACL.read_text(), 7), (macros, 1)):
+        # Keep testing case protection and corporate authors without redistributing ACL files.
+        synthetic = '\n'.join(
+            '@book{sample%d, author={{Example Research Group}}, title={Trial {L1} %d}, '
+            'publisher={Sample Press}, year={2020}}' % (i, i) for i in range(7))
+        cases = [(AUDIT, 2), (synthetic, 7), (macros, 1)]
+        if ACL.is_file():
+            cases.append((ACL.read_text(), 7))
+        for text, count in cases:
             with self.subTest(count=count):
                 self.src.write_text(text)
                 self.src.chmod(0o640)
@@ -245,7 +252,10 @@ class CitationIntegrity(unittest.TestCase):
                 self.assertEqual(self.src.stat().st_mode & 0o777, 0o640)
                 result = self.src.read_text()
                 self.assertEqual(fmt.signature(parse(text)), fmt.signature(parse(result)))
-                if count == 7:
+                if text == synthetic:
+                    self.assertIn('Trial {L1} 6', result)
+                    self.assertIn('{{Example Research Group}}', result)
+                elif count == 7:
                     self.assertIn('Scalable training of {L1}-regularized log-linear models', result)
                     self.assertIn('{{American Psychological Association}}', result)
                 self.assertEqual(set(self.root.iterdir()), {self.src})

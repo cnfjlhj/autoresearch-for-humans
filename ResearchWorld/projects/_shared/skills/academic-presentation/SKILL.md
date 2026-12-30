@@ -27,7 +27,7 @@ Plan, build, polish, or refine an academic presentation for: **$ARGUMENTS**
 
 ## Environment Dependencies (Verify Live Before Use)
 
-- **Node.js + PptxGenJS**: local `package.json` / `package-lock.json` (`pptxgenjs`, `sharp`, `react-icons`); run `npm install` inside this skill directory if `node_modules/` is absent.
+- **Node.js + PptxGenJS**: see this Skill's `package.json` for dependencies. This distribution has no lockfile. Check the existing environment first; install only with permission in a dedicated working copy.
 - **Native OMML formula injection (`scripts/inject_omml.py`)**: requires `lxml` (use `uv run --with lxml` if not in system Python) and `pandoc` (if `pandoc` is missing on the host, report honestly or use `uv run --with pypandoc-binary` / fallback `render_latex.py` PNG math when authorized).
 - **Slide-to-PDF / PNG visual verification**: `soffice` (LibreOffice headless) for PPTX→PDF and `pdftoppm` for PDF→PNG; if `soffice` is absent locally, report the boundary clearly rather than claiming rendered visual QA passed.
 - **LaTeX Beamer**: `pdflatex` / `xelatex` + `latexmk`.

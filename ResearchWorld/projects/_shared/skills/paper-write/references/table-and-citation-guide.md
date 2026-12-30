@@ -244,7 +244,7 @@ The requested claims have verified support or explicit unresolved status; every 
 
 # Writing Checklists
 
-Use this file to prevent omissions during planning, drafting, revision, score-risk auditing, and final readiness checks. Load `../../ccf-common/references/task-modes.md` when deciding quick versus standard mode. For writing tasks, this checklist is usually internal. Show checklist status only when the user asks for audit/rationale, when the output feeds another CCFA skill, or when an unresolved risk affects reliability.
+Use this file to prevent omissions during planning, drafting, revision, score-risk auditing, and final readiness checks. Choose the depth of the checks from the requested scope and risks. For writing tasks, this checklist is usually internal. Show checklist status only when the user asks for audit/rationale, when the output feeds another CCFA skill, or when an unresolved risk affects reliability.
 
 ## Quick Mode Checklist
 
@@ -285,7 +285,7 @@ Use applicable remaining sections for substantial writing, score-risk work, or f
 
 ## Venue And Style Checklist
 
-- Venue family is mapped with `ccf-a-venue-map.md` when a CCF-A target is named.
+- When a CCF-A target is named, verify the venue and applicable edition with the current authoritative list.
 - Venue expectations are selected from `venue-adapters.md`.
 - Preserve non-LaTeX prose, supplied templates, and requested custom formats. Activate `custom-format/default-user-format.md` only when requested or established; non-LaTeX output alone does not select it.
 - For a new LaTeX manuscript without a usable target template, use the disclosed NeurIPS format fallback. A missing local venue guide does not override a supplied template; route final rule verification to `paper-compile` / venue CFP verification when compliance is requested.
@@ -333,7 +333,7 @@ Use with `prose-quality-guardrails.md` before calling a draft polished:
 - Question or claim labels support navigation when useful and defined; they do not replace the explanation with shorthand.
 - Equations, theorems, and symbols are introduced with their scientific purpose and do not appear as dense blocks without narration.
 - Quotation marks, colons, dashes, slashes, arrows, and bracketed labels are not used as substitutes for logical transitions.
-- Authored prose follows the punctuation and rhythm priority in `../../../research-review/references/writing-review/anti-ai-and-rhythm.md`; its restrained em-dash preference has no default numeric quota.
+- Authored prose follows the punctuation and rhythm priority in `../../research-review/references/writing-review/anti-ai-and-rhythm.md`; its restrained em-dash preference has no default numeric quota.
 - Throat-clearing openers are removed when the following clause can stand directly.
 - Contributions and arguments use their natural number of parts instead of forced three-item lists.
 - Canonical technical terms remain stable; near-synonyms are not rotated for surface variety.

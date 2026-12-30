@@ -9,7 +9,7 @@
 | 换个场景试试 | [transfer-check](transfer-check/SKILL.md) | 一个能让旧判断露出边界的新情境 |
 | 读透一份材料 | [knowledge-absorber](knowledge-absorber/SKILL.md) | 带出处的讲解笔记 |
 | 合读几份材料 | [learning-material-orchestrator](learning-material-orchestrator/SKILL.md) | 围绕同一问题的对照和分歧 |
-| 把讲座做成讲义 | [media-note-pdf](media-note-pdf/SKILL.md) | 可回到原片段的中文讲义、TeX 和 PDF |
+| 把讲座做成讲义 | [media-note-pdf](media-note-pdf/SKILL.md) | 可回到原片段的中文讲义，按需提供 TeX 和 PDF |
 | 整理字幕 | [subtitle-refine](subtitle-refine/SKILL.md) | 保留时间关系的 SRT 和需要复听的地方 |
 | 画清矩阵运算 | [tensor-formula-viz](tensor-formula-viz/SKILL.md) | 标出轴和数值来源的可编辑图 |
 | 导出笔记 | [pandoc](pandoc/SKILL.md) | 经过检查的 HTML、DOCX、PDF 或 LaTeX |

@@ -57,6 +57,8 @@ Clarify assumptions, boundaries, or deliberately rejected complexity when they m
 
 When the task depends on prior research or accumulated knowledge, consult the relevant existing knowledge before starting from scratch—both project continuity (`CURRENT.md`, `query_pack.md`, historical hypotheses) and cross-domain associative recall (`StudyArea/TOPICAL-INDEX.md`, read-only `knowledge-relations.mjs suggest`, and relevant `core/taste/cases/`). Retrieve selectively. Use prior knowledge to improve understanding, continuity, and scientific exploration, not to constrain the space of possible discoveries.
 
+When a reading suggests a research idea, compare one original passage with the project’s actual problem. Name the shared mechanism, where transfer could fail and what observation would distinguish the two accounts. For missed notes or a return to learning, see [learning exchange](../research-memory/references/learning-exchange.md). Curiosity alone needs neither a project nor an experiment.
+
 Use existing knowledge and specialist capabilities when they can deepen understanding, inspire new formulations, develop a mechanism, or resolve an important uncertainty.
 
 - Use `research-survey` for history, theories and inspiration. If every proposed fix assumes the same mechanism, look for a counterexample or another field that faces the same constraint. Bring the insight back to the original question: what would change, and what does not transfer? Respect source limits; do not delay a useful small probe for a general survey.

@@ -40,11 +40,9 @@ Use scripts first. Keep this skill as workflow/quality gates, not a long prompt.
 <paper2html-root>/scripts/validate_paper_html.sh \
   /path/to/output/index.html --public
 
-# 5) (Optional) Start a local file server so the user can open the HTML
-#    in their browser directly (useful when the agent runs inside WSL
-#    and the browser is on the host).
-python3 -m http.server <port> --bind 0.0.0.0 &
-# Then tell the user: http://localhost:<port>/index.html
+# 5) Optional: serve only the dedicated preview folder (no private files or symlinks).
+# Use a free local port. Open http://127.0.0.1:8000/index.html and stop with Ctrl+C.
+python3 -m http.server 8000 --bind 127.0.0.1 --directory /path/to/output
 
 # 6) Publish to the configured compatible blog when the user explicitly authorizes public deployment and configures PAPER2HTML_BLOG_ROOT.
 #    --ship now validates, imports, formats, checks, commits, pushes,

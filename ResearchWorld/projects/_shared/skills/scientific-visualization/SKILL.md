@@ -68,4 +68,4 @@ Deliver the requested figure and reproducible source first, with concise provena
 
 ## Portable distribution note
 
-Some external venue styles, examples, figure corpora or reference assets are not bundled in this candidate. Use verified official or authorized upstream originals when required. If unavailable, report the gap; never manufacture a substitute or claim verification.
+This edition includes CCFA chart metadata and an original synthetic grouping PNG for `mechanism_overview` demos only. It does not include the paper corpus, external source registry or original reference images. Supply an authorized PNG for real method illustrations. Use authorized upstream originals when required; if unavailable, report the gap.

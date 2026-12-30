@@ -23,6 +23,8 @@ Read the project's actual authoritative entrypoint needed for the task (`AGENTS.
 
 When the diagnosis depends on prior experiments or broader mechanisms, retrieve selectively from relevant project history and accumulated knowledge (including cross-domain associative leads in StudyArea via `knowledge-relations.mjs suggest` when unfamiliar behavior arises). Use prior knowledge to improve understanding, continuity, and scientific exploration, not to constrain the space of possible discoveries.
 
+When a verified result changes an earlier explanation, bring the contrast back to the relevant reading: what looked plausible, which observation narrowed it, what remains possible? Use [learning exchange](../research-memory/references/learning-exchange.md) for scoped passage lookup and corrections. A single useful aside is enough; do not append lessons to status checks or create learning records without permission.
+
 Reconstruct what actually ran. Reuse a verified table if its run, slice, metric definition, version and granularity fit the question. On a mismatch, recompute affected quantities from the relevant records. For regrouping, check boundary cases and denominators: matching overall totals cannot validate subgroup assignments. Missing data limits the answer; do not silently launch new work.
 
 Keep four states distinct: **implemented**, **executed**, **validly measured**, and **scientifically supported**. A clean receipt proves neither measurement validity nor discovery. Separate invalid trials, unknown outcomes and valid failures; keep the raw errors and original scores.

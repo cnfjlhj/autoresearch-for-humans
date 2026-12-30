@@ -1,6 +1,6 @@
 ---
 name: media-note-pdf
-description: 把讲座、视频、播客或会议转录整理成有时间依据的中文讲义和可编译 PDF。仅需摘要、字幕或互动问答时跳过。
+description: 把讲座、视频、播客或会议转录整理成有时间依据的中文讲义，按需制作 PDF。仅需摘要、字幕或互动问答时跳过。
 ---
 
 # 从一场讲座到一份可查的讲义
@@ -8,6 +8,8 @@ description: 把讲座、视频、播客或会议转录整理成有时间依据�
 先找到听众最想听懂的那次转折。比如讲者在白板上改了一个假设，后面的式子为什么就成立了？从原话或能定位的画面切入。已有生动的故事就沿用，没有也可以从一个具体问题开始。教学类比要标明，别为讲者编故事。
 
 先读已有材料。原字幕足以支持讲解时无需重新转录。只有文字就明确缺哪些画面；无法取得的时段不补说话人、时间或情节。
+
+先按读者要求选交付形式。只想听懂一段就直接解释，区分讲者原话、解释和不确定处。需要讲义时保留关键转折、时间和出处；下面的排版、编译和文件交付要求仅适用于 TeX/PDF 任务。
 
 ## Evidence Mode
 
@@ -102,10 +104,10 @@ handouts/<theme>/<platform>-<topic>-<YYYYMMDD>/
 └── lecture_notes.pdf   # compiled deliverable
 ```
 
-- The deliverable is always `lecture_notes.tex` + `lecture_notes.pdf`. Never use `handout`, `lecture_note` (singular), `audio_close_reading_handout`, or topic-specific names.
+- For a PDF handout, keep the compatible names `lecture_notes.tex` and `lecture_notes.pdf` unless the user specifies a different target.
 - Intermediate products go to `_build/`, never the project root; processing scripts go to `_scripts/`.
 - Project directory name follows `<platform>-<topic>-<YYYYMMDD>`. Platforms: `bilibili` / `youtube` / `xyzfm` (小宇宙) / `podcast`, or a speaker/course name (`jeff-clune`, `liyi`, `lee-hung-yi`). The date is mandatory.
-- If a local `TOPICAL-INDEX.md` exists, use its matching theme and add a link to the new project. Otherwise choose a short topic folder. Do not assume the index is part of this checkout.
+- Link a reusable handout in a local `TOPICAL-INDEX.md` only if authorized. Do not infer permission to write or publish from reading access.
 - Legacy `handouts/<slug>` paths may be compatibility symlinks. Create new projects at the themed canonical path; inventory scans must not follow aliases and count a project twice. Existing projects with older output filenames remain readable and need not be renamed for a new task.
 
 ## Verification and Delivery

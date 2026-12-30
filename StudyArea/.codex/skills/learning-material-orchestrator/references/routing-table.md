@@ -12,3 +12,9 @@
 | 转成文档或排引用 | [pandoc](../../pandoc/SKILL.md) 或已可用的专用文档工具 | 引用、公式、图和分页 |
 
 表格按目标选一行即可。缺少特定工具时，先利用能直接读取的材料，说明少了什么。不要把一条普通提问扩成整套制作流程。
+
+## 回到原文
+
+从读者指定的原段、已有课程或 `TOPICAL-INDEX.md` 找起。获准访问本地关系库时，从 StudyArea 根目录运行 `node knowledge-map/knowledge-relations.mjs suggest --query="关键词"` 或 `node knowledge-map/knowledge-relations.mjs show --id="已有标识"`。索引不是全文；若漏掉了关键段落，在已获准的具体主题下用 [Study Recall](../../../../../ResearchWorld/projects/_shared/skills/research-memory/references/learning-exchange.md) 查原文。只授权读一段就不要搜索整库。
+
+读回原始出处及适用条件，区分同源转述和独立证据。实验结果回到原项目查证；只在获准维护时修订原入口，不能把“对比”边当成撤回记录。

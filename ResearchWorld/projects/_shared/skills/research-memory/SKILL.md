@@ -1,6 +1,6 @@
 ---
 name: research-memory
-description: "Use for consolidating research knowledge, connecting ideas across projects and disciplines, updating research understanding, preserving meaningful scientific lessons, and maintaining research taste. 之前不是做过吗、当时为什么放弃、旧版哪些能力没继承、科研交接、恢复研究上下文、接着上次的研究、科研记忆、知识沉淀、知识关联、认知复盘、研究经验与审美积累。"
+description: "Use for consolidating research knowledge, connecting ideas across projects and disciplines, updating research understanding, preserving meaningful scientific lessons, and maintaining research taste. 之前不是做过吗、当时为什么放弃、旧版哪些能力没继承、科研交接、恢复研究上下文、接着上次的研究、科研记忆、知识沉淀、学习与科研互通、从实验回看旧认识、知识关联、认知复盘、研究经验与审美积累。"
 ---
 
 # Research Memory
@@ -30,6 +30,8 @@ Avoid routine summaries, duplicated records, and low-value interaction history. 
 ## Retrieve before consolidating
 
 Find relevant existing knowledge before creating new records. For a returning question, retrieve the prior finding **and any later correction**. Check the linked evidence, conditions and uncertainty before reuse. Explain what this changes about the next test when useful. In another domain, transfer the mechanism as a hypothesis, not the result as a fact.
+
+For a question travelling between reading and practice, use [learning exchange](references/learning-exchange.md). If a topic or relation search misses the source, `projects/_shared/tools/study_recall.py` can locate relevant passages in a permitted StudyArea topic. Verify both the original passage and the project evidence; offer a connection only if it changes the interpretation or opens a real question.
 
 For a research handoff, reconcile the latest instructions (including pauses), project record and run IDs against current receipts, pending outputs and budget. Verify uncertain live state with `monitor-experiment` where permitted. Merge duplicate updates by task and run in the existing handoff, preserving corrections, conflicts and other contributors’ changes. Note what actually changed, evidence, who owns each blocker and what triggers the next action. Use the reply if no write is needed or allowed. Recall alone is read-only. When the current task includes approved, unpaused execution, route continuation to `run-experiment` or, for multi-stage work, [`research-pipeline`](../research-pipeline/SKILL.md).
 

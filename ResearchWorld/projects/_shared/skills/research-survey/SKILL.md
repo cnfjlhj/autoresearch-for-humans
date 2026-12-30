@@ -44,6 +44,8 @@ Identify what the user actually wants to understand.
 
 Before starting a deep survey from scratch, selectively consult relevant prior knowledge when authorized (for example, `StudyArea/TOPICAL-INDEX.md`, read-only `knowledge-relations.mjs suggest`, authorized Radar records, or relevant project context via `core/capabilities.md` under the ResearchWorld root) so you build on what the user already understands instead of repeating familiar material. Retrieve selectively. Use prior knowledge to improve understanding, continuity, and scientific exploration, not to constrain the space of possible discoveries.
 
+For a returning question, check the actual passage, not just its title. If the index or graph misses it, try scoped `projects/_shared/tools/study_recall.py` as in [learning exchange](../research-memory/references/learning-exchange.md). A reader seeking understanding may want the original argument, a contrasting case or a short translation rather than a survey. Follow the host learning-material route for requested teaching artifacts.
+
 When it matters, distinguish concepts that share terminology but refer to different mechanisms, measurements, or phenomena. Examine implicit assumptions instead of treating the question's premise as established fact.
 
 Use the user's existing knowledge to calibrate the explanation, not to restrict the scope of discovery. For a follow-up, reuse checked passages from the relevant version. Focus retrieval on what changed or remains uncertain; recheck pivotal comparisons before carrying them into new claims.

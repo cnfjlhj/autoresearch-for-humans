@@ -124,7 +124,7 @@ State materials inspected and unavailable separately in report scope. A complete
 
 ## Cross-Version Calibration
 
-For re-review or manuscript-version comparison, load `version-comparison.md`. Freeze dimensions, weights, anchors, reviewer roles, thresholds, and evidence standard before comparing versions. Report relative progress, current absolute readiness, and comparison confidence separately. Every decrease must be traceable to a current-version regression or newly revealed evidence. Previously undetected issues apply consistently to both versions rather than silently lowering only the current score.
+For re-review or manuscript-version comparison, load `version-comparison.md`. Freeze shared criteria, anchors, reviewer roles and evidence standard before comparing versions. Keep weights and numerical thresholds only for a requested existing or supplied external scoring contract. Report relative progress, current absolute readiness, and comparison confidence separately. Every decrease must be traceable to a current-version regression or newly revealed evidence. Previously undetected issues apply consistently to both versions rather than silently lowering only the current score.
 
 ## Consistency Check
 

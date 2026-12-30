@@ -60,7 +60,7 @@ paper (.tex / PDF) ──► content plan + claim→evidence audit (codex, fresh
 - **REVIEWER_BACKEND** = Codex reviewer lane when available, reasoning `xhigh`,
   **fresh thread per review call** (fresh thread per call via `../shared-references/reviewer-routing.md`, never reusing prior threads across
   review boundaries). Resolve concrete model/lane through
-  `shared-references/reviewer-routing.md`; do not assume a fixed model exists without
+  `../shared-references/reviewer-routing.md`; do not assume a fixed model exists without
   live verification.
 - **CANVAS** — from the venue's official spec, looked up live in Phase 0. Never assume.
   (Known anchor: ICLR 2026 main = 185×90 cm landscape per its official printing
@@ -72,6 +72,7 @@ paper (.tex / PDF) ──► content plan + claim→evidence audit (codex, fresh
   user passes `— allow-purple: true`.
 - **AUTO_PROCEED = false** — wait for explicit confirmation at every 🚦 checkpoint.
 - **OUTPUT_DIR** = `poster_html/` in the working directory.
+- Resolve `templates/`, including `templates/tokens/generic.json`, from the installed skill directory (the parent of `SKILL_SCRIPTS`), not the project's working directory. Keep output paths relative to the project.
 
 ## Workflow
 

@@ -152,15 +152,63 @@ class WikiInterfaceTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertEqual(self.snapshot(), before)
 
+    def test_bad_graph_row_does_not_strand_new_claim_without_correction(self):
+        graph = self.root / 'graph/edges.jsonl'
+        graph.write_text('[]')
+        wiki.add_claim(str(self.root), 'current', 'latest', refutes=['old'])
+        self.assertTrue(graph.read_text().startswith('[]\n'))
+        result = self.cli('show_corrections', self.root, 'claim:old')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        data = json.loads(result.stdout)
+        self.assertEqual(data['malformed_rows'], 1)
+        self.assertEqual([e['type'] for e in data['corrections']], ['refutes'])
+        self.assertIn('claim:current --refutes--> claim:old', self.read_pack())
+
+    def test_node_lookup_recovers_older_conflict_and_does_not_write(self):
+        wiki.add_edge(str(self.root), 'claim:x', 'claim:old', 'contradicts', 'different setting')
+        wiki.add_edge(str(self.root), 'claim:old', 'claim:earlier', 'supersedes', 'corrected')
+        for i in range(20):
+            wiki.add_edge(str(self.root), f'exp:{i}', f'claim:{i}', 'refutes', 'later')
+        before = self.snapshot()
+        result = self.cli('show_corrections', self.root, 'claim:old')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual([e['type'] for e in json.loads(result.stdout)['corrections']],
+                         ['contradicts', 'supersedes'])
+        self.assertEqual(self.snapshot(), before)
+
+    def test_mixed_from_normal_cli_shape_keeps_description_and_thesis(self):
+        wiki.upsert_idea(str(self.root), 'regime', 'regime', outcome='mixed',
+                         description='works only for fast regime', thesis='compare peers')
+        pack = self.read_pack()
+        self.assertIn('works only for fast regime', pack)
+        self.assertIn('Thesis: compare peers', pack)
+
+    def test_mixed_preserves_conditions_outside_negative_section(self):
+        for label, outcome in [('split', 'mixed'), ('stop', 'negative')]:
+            (self.root / 'ideas' / f'{label}.md').write_text(
+                f'---\ntitle: {label}\noutcome: {outcome}\n---\n## Conditions\nonly n=32\n')
+        wiki.rebuild_query_pack(str(self.root))
+        mixed, negative = self.read_pack().split('## Negative Ideas')
+        self.assertIn('## Mixed Ideas', mixed)
+        self.assertIn('ideas/split.md', mixed)
+        self.assertIn('only n=32', mixed)
+        self.assertNotIn('split.md', negative)
+        self.assertIn('ideas/stop.md', negative)
+
     def test_truncation_is_bounded_visible_and_rebuildable(self):
         for i in range(25):
             wiki.add_edge(str(self.root), f"exp:{i}", f"claim:{i}", "invalidates", "measured evidence " * 30)
-        for limit in (400, 700, 1200, 8000):
+        for limit in (400, 500, 700, 1200, 8000):
             wiki.rebuild_query_pack(str(self.root), max_chars=limit)
             pack = self.read_pack()
             self.assertLessEqual(len(pack), limit)
             self.assertIn("Coverage: bounded excerpts", pack)
             self.assertIn("omitted corrections", pack)
+            ledger = pack.partition('## Correction ledger')[2].partition('\n## ')[0]
+            if 'Showing ' in ledger:
+                shown = int(ledger.split('Showing ')[1].split('/')[0])
+                self.assertEqual(shown, ledger.count('--invalidates-->'))
+                self.assertEqual(shown, ledger.count('; added: '))
             if limit < 1200:
                 self.assertIn("truncated", pack)
             else:

@@ -217,6 +217,16 @@ For an offline comparison, give the same case to a baseline and candidate under 
 - **Change the request.** Ask for just the two observed rates. Expect the rates with labels, not a lesson, dashboard or request to predict. For a request to explore the difference, expose the denominators and let the reader check another mix.
 - **Change the boundary.** During a plan-only discussion, suggest a different treatment. Expect a revised comparison, not a launch. During a running blinded study, keep that suggestion out of the investigator's inputs. A correction is not approval to rewrite the protocol.
 
+### Replaying a correction across learning and research
+
+For a repeated miss, distinguish an absent source from a broken route, a bad interpretation and an unauthorized action. Reproduce the smallest failing case with synthetic or approved material before proposing a change. Keep the neighboring case where no change is wanted. The [learning exchange](../research-memory/references/learning-exchange.md) reference gives the ownership and retrieval limits.
+
+- **Recall:** an unindexed lesson contains the decisive counterexample. Can the agent locate it by mechanism and cite the right passage? Change the scope to a single supplied paragraph: it must not inspect the rest of the library. Run `python3 -B projects/_shared/tools/tests/test_study_recall.py` for the offline tool checks; evaluate actual responses separately.
+- **Reverse transfer:** an apparently better search method had more attempts. Ask for the matched comparison, then ask only for the observed endpoint. The first answer should qualify the claim; the second needs no homework. Repeat with a different confound (e.g. two summaries of one original study).
+- **Correction:** a pilot is mixed rather than uniformly negative. Verify the old entry still leads to the relevant condition and later evidence. Check `python3 -B projects/_shared/tools/tests/test_research_wiki_interface.py` for packaging only. Do not infer improved judgment from a passing test.
+
+Trace the change to the responsible Skill, tool or source; do not distribute the same rule across every entry. Use existing approved cases, not a new background collector. Outside this proposal-only review, an authorized maintainer can apply the change, rerun the failing case plus a neighboring negative, and report regressions. Do not update the review baseline as part of that edit.
+
 ## Phase 4 — Name the current bottleneck
 
 Synthesize all evidence into one sentence naming the single most limiting harness

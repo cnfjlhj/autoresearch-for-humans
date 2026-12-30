@@ -1,8 +1,8 @@
 """Extract paper text and create unfinished Markdown writing-card skeletons.
 
 Usage:
- python convert.py paper.pdf --venue CVPR --full-text
- python convert.py paper-a.pdf paper-b.pdf --output-dir cards/ --full-text --set-default
+ python convert_exemplar.py paper.pdf --venue CVPR --full-text
+ python convert_exemplar.py paper-a.pdf paper-b.pdf --output-dir cards/ --full-text --set-default
 
 For each PDF, creates a skeleton for source-grounded analysis by the agent.
 Pass --section for selected writing functions and --full-text for extraction.
@@ -189,10 +189,10 @@ def main():
         print()
         print('=== Registration requires completed source analysis ===')
         print('Complete and check each card against its original passages first.')
-        print('Use personal_library.py register --project <project> with the card, original source, source ID/version, locations and writing functions.')
+        print('Use exemplar_library.py register --project <project> with the card, original source, source ID/version, locations and writing functions.')
         print('After registering a completed card, an explicit default request can use:')
-        print(' python personal_library.py set-default --project <project> --id <registered-id>')
-        print('Explicit --scope user selects the personal library under $CODEX_HOME/ccfa/exemplars/.')
+        print(' python exemplar_library.py set-default --scope project --project <project> --id <registered-id>')
+        print('Choose --scope project or --scope library explicitly. Run exemplar_library.py register --help for required fields.')
         print('This compatibility flag prints guidance only; it does not change defaults or the built-in library.')
     print()
     print('IMPORTANT: New card skeletons contain [ANALYZE] placeholders; existing cards are preserved.')

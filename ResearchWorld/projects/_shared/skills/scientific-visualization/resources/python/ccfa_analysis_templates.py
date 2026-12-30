@@ -651,7 +651,7 @@ def demo_data(seed=17):
     benchmark = np.array(means)[:,None] + rng.normal(0, 2, (4, 6))
     examples = {}
     examples["mechanism_overview"] = {**base,
-        "mechanism":{"image":str(Path(__file__).resolve().parents[2] / "references/image.png")},
+        "mechanism":{"image":str(Path(__file__).resolve().parents[2] / "references/demo-grouping.png")},
         "memory_curve":_curve(methods, x, [1+.4*x, 1+.3*x, 1+.13*x, 1.5+.035*x], "Windows", "Memory (GB)", spread=.12),
         "performance":performance, "tradeoff":tradeoff,
         "gain_matrix":_matrix(rng.uniform(.1, 6.9, (4, 4)), ["Near", "Medium", "Far", "Very far"],

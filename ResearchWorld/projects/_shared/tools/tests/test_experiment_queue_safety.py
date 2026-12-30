@@ -44,8 +44,10 @@ def load_omp_script(name: str):
     return module
 
 
-omp_queue = load_omp_script("queue_manager")
-omp_builder = load_omp_script("build_manifest")
+# The portable distribution does not install the old OMP overlay. A partial
+# installation must still fail on import, never disable the actual queue tests.
+omp_queue = load_omp_script('queue_manager') if OMP_TOOLS.exists() else None
+omp_builder = load_omp_script('build_manifest') if OMP_TOOLS.exists() else None
 
 
 def manifest():
@@ -265,6 +267,7 @@ class ExperimentQueueSafetyTests(unittest.TestCase):
             built = json.loads(output.read_text(encoding="utf-8"))
             self.assertEqual(queue.validate_manifest(built), {"phases": 1, "jobs": 2})
 
+    @unittest.skipIf(omp_queue is None, 'Optional legacy OMP overlay not installed')
     def test_omp_template_cannot_execute_or_kill(self):
         with mock.patch.object(omp_queue, "run") as run, mock.patch.object(omp_queue, "save_state") as save:
             with self.assertRaisesRegex(RuntimeError, "(?i)disabl"):
@@ -279,7 +282,7 @@ class ExperimentQueueSafetyTests(unittest.TestCase):
             omp_builder.build({"jobs": [{"id": "one"}]})
 
     def test_legacy_helpers_cannot_execute_shell_or_write_state(self):
-        for module in (queue, omp_queue):
+        for module in ([queue, omp_queue] if omp_queue is not None else [queue]):
             with self.subTest(module=module.__name__), tempfile.TemporaryDirectory() as td:
                 state_path = Path(td) / "state.json"
                 with mock.patch.object(subprocess, "run", side_effect=AssertionError("unexpected subprocess")):

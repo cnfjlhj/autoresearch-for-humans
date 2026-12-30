@@ -8,7 +8,7 @@
   "upstream_release": "https://github.com/cvpr-org/author-kit/releases/tag/CVPR2027-v1",
   "upstream_tag_commit": "a2369342011145be8c85e5ad21a9b61f9fa53473",
   "archive_sha256": "da1ec5db9b73531ea82a87723e4aedb631083331fe655d1972279b48a7bdb2fe",
-  "local_modifications": "none; official download mirrored unchanged",
+  "local_modifications": "Reference hashes for the upstream kit; this portable distribution includes the manifest only.",
   "files": [
     {
       "path": "README.md",

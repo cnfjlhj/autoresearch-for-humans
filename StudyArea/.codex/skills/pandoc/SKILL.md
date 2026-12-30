@@ -7,10 +7,10 @@ description: 用 Pandoc 将学习笔记导出为 HTML、DOCX、PDF 或 LaTeX，�
 
 先看读者在哪里读。手机离线看重点检查图片与公式能否离线显示，交给别人改用 DOCX，需稳定分页则试 PDF。用户选定了格式就沿用。保留源文件，给导出结果一个独立路径。
 
-在源文件所在目录运行 `pandoc --version`，核实所需引擎、字体和资源。根据目标选一条命令，输出文件名换成可用的新路径。
+在源文件所在目录运行 `pandoc --version`，核实所需引擎、字体和资源。若 `pandoc --help` 不含 `--math-method`，旧版本可用 `--mathml` 替代 `--math-method=mathml`。根据目标选一条命令，输出文件名换成可用的新路径。
 
 ```bash
-pandoc lesson.md --standalone --metadata title="学习笔记" --mathml -o lesson.html
+pandoc lesson.md --standalone --metadata title="学习笔记" --math-method=mathml -o lesson.html
 pandoc lesson.md -o lesson.docx
 pandoc lesson.md --pdf-engine=xelatex -V CJKmainfont="Noto Serif CJK SC" -o lesson.pdf
 pandoc lesson.md --standalone -t latex -o lesson.tex

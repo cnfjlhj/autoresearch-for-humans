@@ -30,10 +30,13 @@ class PreflightTests(unittest.TestCase):
         report = checker.audit(POLICY, track, stage, self.tex, **kwargs)
         return {item["id"]: item["status"] for item in report["checks"]}
 
-    def test_bundled_sources_match_official_manifests(self):
+    def test_optional_sources_match_official_manifests(self):
         kit = checker.TEMPLATES / POLICY.name / "2027"
         manifest = json.loads((kit / "template-source.json").read_text(encoding="utf-8"))
         self.assertEqual(manifest["venue"], POLICY.name)
+        self.assertTrue(manifest['files'])
+        if not any((kit / item['path']).exists() for item in manifest['files']):
+            self.skipTest('Optional ICML source kit not installed; manifest only')
         for item in manifest["files"]:
             with self.subTest(file=item["path"]):
                 data = (kit / item["path"]).read_bytes().replace(b"\r\n", b"\n")

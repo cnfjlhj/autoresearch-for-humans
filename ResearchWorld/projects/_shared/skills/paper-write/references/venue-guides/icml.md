@@ -36,7 +36,8 @@ For new 2027 LaTeX, copy the full 2027 bundle. Preserve the official US Letter g
 From the CCFA root, run the local preflight:
 
 ```bash
-python ccf-submission-checker/scripts/check_icml2027.py --tex path/to/main.tex --pdf path/to/main.pdf
+# From the ResearchWorld root:
+python3 projects/_shared/skills/paper-compile/scripts/check_icml2027.py --tex path/to/main.tex --pdf path/to/main.pdf
 ```
 
 Use `--stage camera-ready` for the accepted main-conference version. The preflight inspects the template, statement order, PDF Author metadata and page sizes. Supply `--main-pages` only after inspecting the compiled main-body boundary. Check statement contents, the actual stage and OpenReview fields separately. Position papers, workshops, and other years require their own rules.
